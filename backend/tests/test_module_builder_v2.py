@@ -709,7 +709,11 @@ class TestEveryLinkTargetPointsAtSomethingReal:
 class TestTheWizardLanguagesAreAccepted:
     def test_every_shipped_locale_code_passes_the_request_pattern(self) -> None:
         source = (REPO_ROOT / "frontend" / "src" / "app" / "i18n.ts").read_text(encoding="utf-8")
-        block = source[source.index("export const SUPPORTED_LANGUAGES") :]
+        # i18n.ts:76 keeps the full shipped registry in ALL_LANGUAGES;
+        # i18n.ts:183 derives the offered SUPPORTED_LANGUAGES from it through
+        # ENABLED_LOCALES (i18n.ts:39). Only the offered subset is a filtered
+        # expression, so the shipped codes live in the ALL_LANGUAGES literal.
+        block = source[source.index("export const ALL_LANGUAGES") :]
         block = block[: block.index("];")]
         codes = re.findall(r"code: '([^']+)'", block)
         assert len(codes) > 20, "the language list was not found, so this proves nothing"
