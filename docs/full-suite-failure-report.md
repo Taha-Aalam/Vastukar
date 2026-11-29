@@ -117,44 +117,50 @@ on the `npm run build` / `typecheck` scripts, so a `NODE_OPTIONS` change would
 be inert there. Those runners and the 12 GB tsc heap are deliberately left
 alone.
 
-First fix attempt (`2c6095d7`) lowered the cap to 6144 and was pushed. PR #19's
-`Frontend tests that block a merge` job still aborted — this time on the faster
-runner, in 91 s, with V8 reporting `Mark-Compact ... 6115.2 (6139.6) MB` and the
-same FATAL ERROR. That proved a heap cap alone is insufficient: the build
-genuinely needs more than 6 GB of live objects on this tree. Diagnosis:
-`frontend/vite.locale-key-index.ts` `buildStart()` retained all 50 non-English
-catalogues (353 MB of TypeScript, ~58k keys each) for the whole build while
-Rollup generated one 58k-value array per language. A controlled Node probe of
-`buildStart()` with forced GC measured retained heap **390.1 MiB before / 14.9 MiB
-after** when only the key union is kept, and peak process RSS **945 MB before /
-583 MB after**. A second probe compared the generated code for all 50 catalogues
-under both implementations: SHA-256 identical. The 12 downstream
-service-worker/manifest failures in the aborted PR run were all
+Two failed attempts on PR #19 established the real shape of the failure. The
+original 9216 MB ceiling aborted with V8 still holding 7.7 GB after a full
+Mark-Compact (CI log, job 139965491298). Lowering it to 6144 (`2c6095d7`) also
+aborted on the runner, in 91 s, still holding 6.1 GB; a second attempt after
+the memory reduction below aborted in 145 s with the same 6.1 GB live set.
+A low-cap local probe (2048 MB) reproduced the abort in 242 s with a 2.41 GB
+top-process peak. The heap ceiling therefore has to be *raised*, not lowered:
+`ci.yml` builds this same tree with `--max-old-space-size=12288` and the PR
+head passed there, and its comments record 16 GB ubuntu runners.
+
+The independent memory problem was real, too. `frontend/vite.locale-key-index.ts`
+`buildStart()` retained all 50 non-English catalogues (353 MB of TypeScript,
+~58k keys each) for the whole build while Rollup generated one 58k-value array
+per language. A controlled Node probe with forced GC measured retained heap
+**390.1 MiB before / 14.9 MiB after** when only the key union is kept, and peak
+process RSS **945 MB before / 583 MB after**. A second probe compared generated
+code for all 50 catalogues under both implementations: SHA-256 identical. The
+12 service-worker/manifest failures in each aborted PR job were all
 "No build output to inspect" symptoms of the missing bundle.
 
-Final fix (`fee862c8`): `buildStart()` now keeps only the sorted key union and
-`transform()` re-reads one catalogue at a time. Together with the runner-sized
-6144 MB cap in `2c6095d7` (one line in `.github/workflows/ci-postgres.yml`), the
-heap no longer holds ~40 catalogues while Rollup packs them. `ci.yml` and
-`frontend/package.json` flags are untouched: their 12 GB tsc heap is required on
-the 16 GB runners, and the failing job calls `npx vite build` directly.
+Final fixes: `fee862c8` keeps only the sorted key union in `buildStart()` and
+re-reads one catalogue at a time in `transform()`; the last commit sets
+`.github/workflows/ci-postgres.yml`'s job-level `NODE_OPTIONS` to
+`--max-old-space-size=12288`, matching the known-good flag on the same tree in
+`ci.yml`. `frontend/package.json` and `ci.yml` are untouched: they already use
+the 12 GB heap their steps need.
 
 Local build measurements on this 2-core, 7.6 GB host with Node 24.13.0
 (`/usr/bin/time -v` plus 0.5 s RSS sampling of the descendant tree):
 
 | Cap / tree | Outcome | Peak top-process RSS | Peak process-tree RSS | Wall |
 |---|---|---|---|---|
-| 9216, before fix | local harness killed at 360 s, still transforming; CI job aborted with FATAL ERROR | 2,531,072 KB | 3,525,520 KB | >360 s |
+| 9216, before fix | local harness killed at 360 s, still transforming; CI job aborted with FATAL ERROR at 8.2 GB heap | 2,531,072 KB | 3,525,520 KB | >360 s |
 | 4096, before fix | **reproduced the CI failure verbatim**: FATAL ERROR, exit 134 | 3,814,388 KB | 4,001,172 KB | 608 s |
-| 6144, before fix | no V8 abort locally (host swap-thrash), but PR #19 CI aborted at 91 s with 6.1 GB heap | 3,846,264 KB | 4,020,452 KB | 1500 s / 3600 s |
-| 6144, after `fee862c8` | local run still in progress at report time; peak RSS being sampled, no V8 abort so far | pending | pending | pending |
+| 2048, after retention fix | reproduced the abort again (controlled low-ceiling probe) | 2,410,876 KB | 4,030,440 KB | 242 s |
+| 6144, before and after retention fix | no local abort, but both PR #19 CI attempts aborted at 6.1 GB heap | 3,846,264 KB | 4,020,452 KB | 1500 s / 3600 s locally |
 
 Honest limitation: this host is swap-saturated by unrelated processes (3.4 GB
 of the Vite process paged out, NVMe ~96 % busy), so a clean completed local
-Vite build could not be obtained even after the memory fix. The abort itself
-was reproduced exactly, the retention was measured and removed, generated
-locale output was proved byte-identical, and the new PR's CI build is the
-remaining end-to-end proof.
+Vite build under the 12 GB cap could not be obtained — that cap exceeds the
+host's physical RAM. The aborts were reproduced exactly at three ceilings,
+the live-set figures came from CI's own GC logs, retention was measured and
+removed without changing any generated locale code, and CI on this PR head is
+the end-to-end proof.
 
 ## Part 3 — Nightly E2E demo-login (all 9 legs)
 

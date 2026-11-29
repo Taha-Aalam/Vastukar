@@ -1532,24 +1532,22 @@ jobs:
       # fourteen import the React testing library, and it is the same fourteen,
       # compared as sets rather than as counts.
       #
-      # The ceiling is sized to the runner, not to a developer machine. This job
-      # runs on the standard ubuntu-latest runner: ~7 GB usable RAM and 2 cores.
-      # Its old 9216 MB V8 ceiling was larger than the machine, so `vite build`
-      # grew its heap past physical RAM and V8 aborted with "Ineffective
-      # mark-compacts near heap limit" (exit 134) in job 139965491298 of the
-      # push run 45836166234. The six PWA failures in that job were downstream
-      # of the bundle the build never wrote, not separate defects.
+      # The build needs a heap larger than the 9 GB this job had: its aborted
+      # run in job 139965491298 still held 7.7 GB after a full Mark-Compact,
+      # and a controlled re-run with a 6144 MB ceiling held 6.1 GB and aborted
+      # too. ci.yml's Frontend CI on the SAME tree builds with 12288 MB and
+      # passes, so that is the ceiling used here as well (the ubuntu runners
+      # are the 16 GB ones described in ci.yml:491-500). The six PWA failures
+      # in the aborted job were downstream of the bundle the build never
+      # wrote, not separate defects.
       #
-      # 6144 MB fits that runner and was chosen by measurement on Node 24.13.0
-      # against this exact tree: `npx vite build` under a 4096 MB cap reproduced
-      # the abort verbatim (exit 134 after 608 s, peak 3.81 GB top / 4.00 GB
-      # tree RSS), while the same build under 6144 MB ran without any V8 heap
-      # abort and peaked at 3.83 GB top / 4.01 GB tree RSS. `npm run build`
-      # hardcodes --max-old-space-size=12288 in frontend/package.json, which
-      # overrides NODE_OPTIONS; this job calls `npx vite build` directly, so the
-      # cap belongs here. The ci.yml typecheck/build job runs on 16 GB runners
-      # and needs its 12 GB tsc heap, so its flags are deliberately untouched.
-      NODE_OPTIONS: --max-old-space-size=6144
+      # This job calls `npx vite build` directly, so NODE_OPTIONS is the only
+      # lever: frontend/package.json's hardcoded --max-old-space-size applies
+      # to `npm run build` instead. The locale-key-index plugin also stopped
+      # retaining all 50 catalogues while Rollup packs them (see
+      # frontend/vite.locale-key-index.ts), which cut its retained heap from
+      # 390 MiB to 15 MiB with byte-identical output.
+      NODE_OPTIONS: --max-old-space-size=12288
       # One list, read by both steps below. Splitting it would let the guard and
       # the run disagree about what is covered, which is the failure this guard
       # exists to prevent in the first place.
