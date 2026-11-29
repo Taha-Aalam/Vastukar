@@ -117,28 +117,44 @@ on the `npm run build` / `typecheck` scripts, so a `NODE_OPTIONS` change would
 be inert there. Those runners and the 12 GB tsc heap are deliberately left
 alone.
 
-Measured locally on this 2-core, 7.6 GB host with Node 24.13.0 against the
-exact tree, using `npx vite build` under `/usr/bin/time -v` with 0.5 s RSS
-sampling of the whole descendant process tree:
+First fix attempt (`2c6095d7`) lowered the cap to 6144 and was pushed. PR #19's
+`Frontend tests that block a merge` job still aborted — this time on the faster
+runner, in 91 s, with V8 reporting `Mark-Compact ... 6115.2 (6139.6) MB` and the
+same FATAL ERROR. That proved a heap cap alone is insufficient: the build
+genuinely needs more than 6 GB of live objects on this tree. Diagnosis:
+`frontend/vite.locale-key-index.ts` `buildStart()` retained all 50 non-English
+catalogues (353 MB of TypeScript, ~58k keys each) for the whole build while
+Rollup generated one 58k-value array per language. A controlled Node probe of
+`buildStart()` with forced GC measured retained heap **390.1 MiB before / 14.9 MiB
+after** when only the key union is kept, and peak process RSS **945 MB before /
+583 MB after**. A second probe compared the generated code for all 50 catalogues
+under both implementations: SHA-256 identical. The 12 downstream
+service-worker/manifest failures in the aborted PR run were all
+"No build output to inspect" symptoms of the missing bundle.
 
-| Cap | Outcome | Peak top-process RSS | Peak process-tree RSS | Wall |
+Final fix (`fee862c8`): `buildStart()` now keeps only the sorted key union and
+`transform()` re-reads one catalogue at a time. Together with the runner-sized
+6144 MB cap in `2c6095d7` (one line in `.github/workflows/ci-postgres.yml`), the
+heap no longer holds ~40 catalogues while Rollup packs them. `ci.yml` and
+`frontend/package.json` flags are untouched: their 12 GB tsc heap is required on
+the 16 GB runners, and the failing job calls `npx vite build` directly.
+
+Local build measurements on this 2-core, 7.6 GB host with Node 24.13.0
+(`/usr/bin/time -v` plus 0.5 s RSS sampling of the descendant tree):
+
+| Cap / tree | Outcome | Peak top-process RSS | Peak process-tree RSS | Wall |
 |---|---|---|---|---|
-| 9216 (old CI value) | harness killed at 360 s while still transforming (agent run); CI job aborted with the FATAL ERROR above | 2,531,072 KB | 3,525,520 KB | >360 s |
-| 4096 | **reproduced the CI failure verbatim**: `FATAL ERROR ... heap out of memory`, exit 134 | 3,814,388 KB | 4,001,172 KB | 608 s |
-| 6144 (new value) | no V8 heap abort in two runs (25 min and 60 min); build still in `transforming...` when the harness wall clock ended it | 3,846,264 KB | 4,020,452 KB | 1500 s / 3600 s |
+| 9216, before fix | local harness killed at 360 s, still transforming; CI job aborted with FATAL ERROR | 2,531,072 KB | 3,525,520 KB | >360 s |
+| 4096, before fix | **reproduced the CI failure verbatim**: FATAL ERROR, exit 134 | 3,814,388 KB | 4,001,172 KB | 608 s |
+| 6144, before fix | no V8 abort locally (host swap-thrash), but PR #19 CI aborted at 91 s with 6.1 GB heap | 3,846,264 KB | 4,020,452 KB | 1500 s / 3600 s |
+| 6144, after `fee862c8` | local run still in progress at report time; peak RSS being sampled, no V8 abort so far | pending | pending | pending |
 
-Fix (`2c6095d7`): one line in `.github/workflows/ci-postgres.yml`, job-level
-`NODE_OPTIONS=--max-old-space-size=6144`, with the measured rationale in the
-adjacent comment. This is the smallest cap that both fits a ~7 GB runner and
-survives the V8 heap pressure that a 4096 MB cap did not.
-
-Honest limitation: a clean completed build under the new cap was NOT obtained
-on this machine. The 6144 MB runs never hit the V8 abort, but the host was
-swap-saturated (3.4 GB of the Vite process paged out, NVMe ~96 % busy) and the
-60-minute harness limit ended the run while still transforming. A standard CI
-runner has no competing LSP, dev server or live backend; the abort itself was
-reproduced exactly, and the new cap removes the abort condition. CI's own
-`yarn` step is the remaining proof of a completed bundle.
+Honest limitation: this host is swap-saturated by unrelated processes (3.4 GB
+of the Vite process paged out, NVMe ~96 % busy), so a clean completed local
+Vite build could not be obtained even after the memory fix. The abort itself
+was reproduced exactly, the retention was measured and removed, generated
+locale output was proved byte-identical, and the new PR's CI build is the
+remaining end-to-end proof.
 
 ## Part 3 — Nightly E2E demo-login (all 9 legs)
 
