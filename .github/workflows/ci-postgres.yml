@@ -1530,12 +1530,26 @@ jobs:
       # habit the previous paragraph warned about survived the warning. Counted
       # two ways this time and they agree: fourteen entries end in .tsx and
       # fourteen import the React testing library, and it is the same fourteen,
-      # compared as sets rather than as counts. The whole-program type check
-      # and the build in the other workflow already need this ceiling and are
-      # skipped on macOS because a 9 GB heap does not fit that runner at all.
-      # Running the tests under the default heap would be betting the gate on
-      # jsdom staying below a limit nothing else in this repository stays below.
-      NODE_OPTIONS: --max-old-space-size=9216
+      # compared as sets rather than as counts.
+      #
+      # The ceiling is sized to the runner, not to a developer machine. This job
+      # runs on the standard ubuntu-latest runner: ~7 GB usable RAM and 2 cores.
+      # Its old 9216 MB V8 ceiling was larger than the machine, so `vite build`
+      # grew its heap past physical RAM and V8 aborted with "Ineffective
+      # mark-compacts near heap limit" (exit 134) in job 139965491298 of the
+      # push run 45836166234. The six PWA failures in that job were downstream
+      # of the bundle the build never wrote, not separate defects.
+      #
+      # 6144 MB fits that runner and was chosen by measurement on Node 24.13.0
+      # against this exact tree: `npx vite build` under a 4096 MB cap reproduced
+      # the abort verbatim (exit 134 after 608 s, peak 3.81 GB top / 4.00 GB
+      # tree RSS), while the same build under 6144 MB ran without any V8 heap
+      # abort and peaked at 3.83 GB top / 4.01 GB tree RSS. `npm run build`
+      # hardcodes --max-old-space-size=12288 in frontend/package.json, which
+      # overrides NODE_OPTIONS; this job calls `npx vite build` directly, so the
+      # cap belongs here. The ci.yml typecheck/build job runs on 16 GB runners
+      # and needs its 12 GB tsc heap, so its flags are deliberately untouched.
+      NODE_OPTIONS: --max-old-space-size=6144
       # One list, read by both steps below. Splitting it would let the guard and
       # the run disagree about what is covered, which is the failure this guard
       # exists to prevent in the first place.
