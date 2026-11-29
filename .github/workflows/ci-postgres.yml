@@ -1530,12 +1530,24 @@ jobs:
       # habit the previous paragraph warned about survived the warning. Counted
       # two ways this time and they agree: fourteen entries end in .tsx and
       # fourteen import the React testing library, and it is the same fourteen,
-      # compared as sets rather than as counts. The whole-program type check
-      # and the build in the other workflow already need this ceiling and are
-      # skipped on macOS because a 9 GB heap does not fit that runner at all.
-      # Running the tests under the default heap would be betting the gate on
-      # jsdom staying below a limit nothing else in this repository stays below.
-      NODE_OPTIONS: --max-old-space-size=9216
+      # compared as sets rather than as counts.
+      #
+      # The build needs a heap larger than the 9 GB this job had: its aborted
+      # run in job 139965491298 still held 7.7 GB after a full Mark-Compact,
+      # and a controlled re-run with a 6144 MB ceiling held 6.1 GB and aborted
+      # too. ci.yml's Frontend CI on the SAME tree builds with 12288 MB and
+      # passes, so that is the ceiling used here as well (the ubuntu runners
+      # are the 16 GB ones described in ci.yml:491-500). The six PWA failures
+      # in the aborted job were downstream of the bundle the build never
+      # wrote, not separate defects.
+      #
+      # This job calls `npx vite build` directly, so NODE_OPTIONS is the only
+      # lever: frontend/package.json's hardcoded --max-old-space-size applies
+      # to `npm run build` instead. The locale-key-index plugin also stopped
+      # retaining all 50 catalogues while Rollup packs them (see
+      # frontend/vite.locale-key-index.ts), which cut its retained heap from
+      # 390 MiB to 15 MiB with byte-identical output.
+      NODE_OPTIONS: --max-old-space-size=12288
       # One list, read by both steps below. Splitting it would let the guard and
       # the run disagree about what is covered, which is the failure this guard
       # exists to prevent in the first place.
