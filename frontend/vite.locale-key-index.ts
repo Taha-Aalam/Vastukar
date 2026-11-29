@@ -91,7 +91,6 @@ export function packCatalogue(keys: string[], translation: Catalogue): string {
 
 export function localeKeyIndex(root: string): Plugin {
   const localesDir = path.resolve(root, 'src/app/locales');
-  let catalogues: Map<string, Catalogue> | null = null;
   let keys: string[] = [];
 
   return {
@@ -99,16 +98,16 @@ export function localeKeyIndex(root: string): Plugin {
     apply: 'build',
     enforce: 'pre',
     buildStart() {
-      const loaded = new Map<string, Catalogue>();
       const union = new Set<string>();
       for (const name of readdirSync(localesDir).sort()) {
         const file = path.join(localesDir, name);
         if (!isPackedLocaleId(file)) continue;
-        const translation = readCatalogue(file);
-        loaded.set(path.normalize(file), translation);
-        for (const key of Object.keys(translation)) union.add(key);
+        // Keep only the keys. Retaining every catalogue here costs hundreds of
+        // MiB that Rollup needs for the 40 generated value arrays; the whole
+        // build then crossed a 6 GB V8 heap on the CI runner. Each catalogue is
+        // re-read in transform(), one at a time, when its chunk is packed.
+        for (const key of Object.keys(readCatalogue(file))) union.add(key);
       }
-      catalogues = loaded;
       keys = [...union].sort();
     },
     resolveId(id) {
@@ -118,9 +117,9 @@ export function localeKeyIndex(root: string): Plugin {
       return id === RESOLVED_KEYS_ID ? `export default ${JSON.stringify(keys)};` : null;
     },
     transform(_code, id) {
-      if (!isPackedLocaleId(id) || catalogues === null) return null;
-      const translation = catalogues.get(path.normalize(id.split('?')[0]!));
-      if (!translation) return null;
+      if (!isPackedLocaleId(id)) return null;
+      const file = path.normalize(id.split('?')[0]!);
+      const translation = readCatalogue(file);
       return { code: packCatalogue(keys, translation), map: null };
     },
   };
