@@ -403,7 +403,10 @@ class TestThePromptAsksForTheBaseModuleAndSuggestions:
         assert service.system_prompt(None) == service.SYSTEM_PROMPT
         assert "in German." in service.system_prompt("de")
         assert "in Portuguese." in service.system_prompt("pt-BR")
-        assert "the language with the tag kk" in service.system_prompt("kk")
+        # `kk` (Kazakh) is now a shipped locale with its own name in the core
+        # registry; the unknown-tag branch needs a tag that registry does not
+        # carry, or the assertion would be testing a name instead of a fallback.
+        assert "the language with the tag zu" in service.system_prompt("zu")
 
     def test_every_language_the_suggester_knows_has_a_name_for_the_assistant(self) -> None:
         assert set(service.LANGUAGE_NAMES) == set(suggest.LANGUAGES)
