@@ -4,8 +4,14 @@
     "leaked_locales": [
       "bn",
       "et",
+      "gu",
       "id",
+      "kn",
       "ky",
+      "mr",
+      "pa",
+      "ta",
+      "te",
       "uz"
     ]
   },
@@ -55,7 +61,6 @@
   "bim.quick_boq": {
     "en_value": "BOQ",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -65,17 +70,24 @@
       "es-CO",
       "es-MX",
       "fi",
+      "gu",
       "hi",
       "hr",
       "id",
+      "kn",
+      "ml",
       "mn",
+      "mr",
       "nl",
       "no",
+      "pa",
       "pl",
       "pt",
       "pt-BR",
       "ro",
       "sv",
+      "ta",
+      "te",
       "th",
       "tr",
       "uz",
@@ -85,7 +97,6 @@
   "bim.sel_boq": {
     "en_value": "BOQ",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -95,17 +106,24 @@
       "es-CO",
       "es-MX",
       "fi",
+      "gu",
       "hi",
       "hr",
       "id",
+      "kn",
+      "ml",
       "mn",
+      "mr",
       "nl",
       "no",
+      "pa",
       "pl",
       "pt",
       "pt-BR",
       "ro",
       "sv",
+      "ta",
+      "te",
       "th",
       "tr",
       "uz",
@@ -545,7 +563,6 @@
   "enterprise_workflows.flow_intro": {
     "en_value": "Set up multi-step approval routes for any entity type, then track every request from submission through to a final decision.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -637,7 +654,6 @@
   "enterprise_workflows.flow_step_1": {
     "en_value": "Define a workflow",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -699,7 +715,6 @@
   "enterprise_workflows.flow_step_2": {
     "en_value": "Activate and assign",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -745,7 +760,6 @@
   "enterprise_workflows.flow_step_2_desc": {
     "en_value": "Toggle the workflow to active so it starts receiving requests. Inactive workflows are paused without being deleted.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -791,7 +805,6 @@
   "enterprise_workflows.flow_step_3": {
     "en_value": "Review requests",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -837,7 +850,6 @@
   "enterprise_workflows.flow_step_3_desc": {
     "en_value": "When a record triggers an approval, it appears in the Approval Requests tab. Approve or reject each step, and the request advances or stops.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -883,7 +895,6 @@
   "enterprise_workflows.flow_step_4": {
     "en_value": "Track outcomes",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -929,7 +940,6 @@
   "enterprise_workflows.flow_step_4_desc": {
     "en_value": "Filter requests by status to see what is pending, approved or rejected. The audit trail records who decided and when.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -975,7 +985,6 @@
   "enterprise_workflows.flow_title": {
     "en_value": "How enterprise workflows work",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -1064,7 +1073,6 @@
   "enterprise_workflows.mod_contracts": {
     "en_value": "Contracts",
     "leaked_locales": [
-      "ar",
       "bn",
       "cs",
       "da",
@@ -1105,7 +1113,6 @@
   "enterprise_workflows.mod_timeline": {
     "en_value": "Timeline",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -2158,16 +2165,21 @@
     "leaked_locales": [
       "bn",
       "et",
+      "gu",
       "hu",
       "id",
+      "kn",
       "ky",
+      "mr",
+      "pa",
+      "ta",
+      "te",
       "uz"
     ]
   },
   "hse.advanced.subtab_capa": {
     "en_value": "CAPAs",
     "leaked_locales": [
-      "ar",
       "bg",
       "cs",
       "da",
@@ -2176,10 +2188,13 @@
       "es-CL",
       "es-CO",
       "es-MX",
+      "gu",
       "hi",
       "ko",
+      "mr",
       "nl",
       "no",
+      "pa",
       "pl",
       "pt",
       "pt-BR",
@@ -2854,6 +2869,7 @@
       "fi",
       "fil",
       "fr",
+      "gu",
       "he",
       "hi",
       "hr",
@@ -2862,6 +2878,7 @@
       "it",
       "ja",
       "kk",
+      "kn",
       "ko",
       "ky",
       "mn",
@@ -2872,6 +2889,7 @@
       "pt-BR",
       "ro",
       "sv",
+      "te",
       "th",
       "tr",
       "uk",
@@ -3272,7 +3290,6 @@
   "jobs.flow_intro": {
     "en_value": "Background jobs handle heavy work off the main thread so the interface stays responsive. This page is the single place to watch, cancel and inspect every queued task.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3364,7 +3381,6 @@
   "jobs.flow_step_1": {
     "en_value": "Tasks are queued",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3410,7 +3426,6 @@
   "jobs.flow_step_1_desc": {
     "en_value": "Long-running operations such as PDF generation, data imports and cost recalculations are sent to the background queue instead of blocking the UI.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3456,7 +3471,6 @@
   "jobs.flow_step_2": {
     "en_value": "Monitor progress",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3502,7 +3516,6 @@
   "jobs.flow_step_2_desc": {
     "en_value": "Each job shows its kind, status and a live progress bar. Click a row to see timing, the Celery task ID, result payload or error details.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3548,7 +3561,6 @@
   "jobs.flow_step_3": {
     "en_value": "Cancel or export",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3594,7 +3606,6 @@
   "jobs.flow_step_3_desc": {
     "en_value": "Stuck or unnecessary jobs can be cancelled while they are pending or running. Finished jobs let you download the result or error payload as JSON.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3640,7 +3651,6 @@
   "jobs.flow_step_4": {
     "en_value": "Filter and page",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3686,7 +3696,6 @@
   "jobs.flow_step_4_desc": {
     "en_value": "Narrow the list by status or job kind, and search across the current page. Server-side pagination keeps the view responsive even with thousands of runs.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3732,7 +3741,6 @@
   "jobs.flow_title": {
     "en_value": "How background jobs work",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3821,7 +3829,6 @@
   "jobs.mod_schedule": {
     "en_value": "Schedule",
     "leaked_locales": [
-      "ar",
       "bn",
       "cs",
       "el",
@@ -3851,7 +3858,6 @@
   "jobs.mod_settings": {
     "en_value": "Settings",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -3897,7 +3903,6 @@
   "jobs.mod_timeline": {
     "en_value": "Timeline",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -4117,8 +4122,14 @@
     "leaked_locales": [
       "bn",
       "et",
+      "gu",
       "id",
+      "kn",
       "ky",
+      "mr",
+      "pa",
+      "ta",
+      "te",
       "uk",
       "uz"
     ]
@@ -4202,7 +4213,6 @@
   "modules.catalog.global_presence": {
     "en_value": "Global Presence",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -4706,7 +4716,6 @@
   "rebar_schedule.flow_intro": {
     "en_value": "Import bar-bending schedules from ABS files, review parsed shapes and weights, and produce cutting lists grouped by diameter for procurement.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -4798,7 +4807,6 @@
   "rebar_schedule.flow_step_1": {
     "en_value": "Upload an ABS file",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -4844,7 +4852,6 @@
   "rebar_schedule.flow_step_1_desc": {
     "en_value": "Drag and drop or browse for a .abs bar-bending schedule file. The parser reads bar marks, shape codes, dimensions and quantities.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -4890,7 +4897,6 @@
   "rebar_schedule.flow_step_2": {
     "en_value": "Review the preview",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -4936,7 +4942,6 @@
   "rebar_schedule.flow_step_2_desc": {
     "en_value": "Before committing, check the parsed shapes and any warnings. Fix problems in the source file and re-upload if needed.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -4982,7 +4987,6 @@
   "rebar_schedule.flow_step_3": {
     "en_value": "Inspect shapes and weights",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -5028,7 +5032,6 @@
   "rebar_schedule.flow_step_3_desc": {
     "en_value": "Open an import to see every bar mark with its shape, diameter, length, quantity and unit weight. Stat cards show totals at a glance.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -5074,7 +5077,6 @@
   "rebar_schedule.flow_step_4": {
     "en_value": "Generate cutting lists",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -5120,7 +5122,6 @@
   "rebar_schedule.flow_step_4_desc": {
     "en_value": "The cutting list groups bars by diameter and totals the count and weight, ready for ordering or export back to .abs.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -5166,7 +5167,6 @@
   "rebar_schedule.flow_title": {
     "en_value": "How rebar schedules work",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -5341,7 +5341,6 @@
   "rebar_schedule.mod_boq": {
     "en_value": "BOQ",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -5355,21 +5354,28 @@
       "fa",
       "fi",
       "fil",
+      "gu",
       "he",
       "hi",
       "hr",
       "hu",
       "id",
       "kk",
+      "kn",
       "ky",
+      "ml",
       "mn",
+      "mr",
       "nl",
       "no",
+      "pa",
       "pl",
       "pt",
       "pt-BR",
       "ro",
       "sv",
+      "ta",
+      "te",
       "th",
       "tr",
       "uk",
@@ -5381,7 +5387,6 @@
   "rebar_schedule.mod_formwork": {
     "en_value": "Formwork",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -5427,7 +5432,6 @@
   "rebar_schedule.mod_quantities": {
     "en_value": "Quantities",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -5666,6 +5670,7 @@
       "it",
       "ja",
       "kk",
+      "kn",
       "ko",
       "ky",
       "mn",
@@ -5676,6 +5681,7 @@
       "pt-BR",
       "ro",
       "sv",
+      "ta",
       "th",
       "tr",
       "uk",
@@ -7345,7 +7351,6 @@
   "rfq_bidding.flow_intro": {
     "en_value": "Create a request for quotation, send it to vendors, collect and compare their bids, then award the best offer - all in one place.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -7437,7 +7442,6 @@
   "rfq_bidding.flow_step_1": {
     "en_value": "Draft the RFQ",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -7483,7 +7487,6 @@
   "rfq_bidding.flow_step_1_desc": {
     "en_value": "Describe the scope, set a due date and list the vendors you want to invite. The RFQ stays in draft until you are ready.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -7529,7 +7532,6 @@
   "rfq_bidding.flow_step_2": {
     "en_value": "Issue to vendors",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -7575,7 +7577,6 @@
   "rfq_bidding.flow_step_2_desc": {
     "en_value": "Issue the RFQ and vendors receive an invitation to bid. They submit pricing against each scope line before the due date.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -7621,7 +7622,6 @@
   "rfq_bidding.flow_step_3": {
     "en_value": "Compare bids",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -7667,7 +7667,6 @@
   "rfq_bidding.flow_step_3_desc": {
     "en_value": "Open the comparison matrix to see every vendor side by side, line by line. The lowest total is highlighted automatically.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -7713,7 +7712,6 @@
   "rfq_bidding.flow_step_4": {
     "en_value": "Award and track",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -7759,7 +7757,6 @@
   "rfq_bidding.flow_step_4_desc": {
     "en_value": "Select the winning bid, and the award is recorded with the vendor, amount and date. Past awards are available for audit on the Awards tab.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -7805,7 +7802,6 @@
   "rfq_bidding.flow_title": {
     "en_value": "How RFQ bidding works",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -8589,7 +8585,6 @@
   "rfq_bidding.page_title": {
     "en_value": "RFQ Bidding",
     "leaked_locales": [
-      "ar",
       "da",
       "de",
       "es",
@@ -10600,9 +10595,11 @@
       "id",
       "it",
       "ja",
+      "kn",
       "ko",
       "ky",
       "mn",
+      "mr",
       "nl",
       "no",
       "pl",
@@ -10610,6 +10607,8 @@
       "pt-BR",
       "ro",
       "sv",
+      "ta",
+      "te",
       "th",
       "tr",
       "uz",
@@ -10632,15 +10631,18 @@
       "et",
       "fi",
       "fr",
+      "gu",
       "hi",
       "hr",
       "hu",
       "id",
       "it",
       "ja",
+      "kn",
       "ko",
       "ky",
       "mn",
+      "mr",
       "nl",
       "no",
       "pl",
@@ -10648,6 +10650,8 @@
       "pt-BR",
       "ro",
       "sv",
+      "ta",
+      "te",
       "th",
       "tr",
       "uz",
@@ -10679,6 +10683,7 @@
       "ko",
       "ky",
       "mn",
+      "mr",
       "nl",
       "no",
       "pl",
@@ -10686,6 +10691,7 @@
       "pt-BR",
       "ro",
       "sv",
+      "te",
       "th",
       "tr",
       "uz",
@@ -10714,6 +10720,7 @@
       "id",
       "it",
       "ja",
+      "kn",
       "ko",
       "ky",
       "mn",
@@ -10724,6 +10731,8 @@
       "pt-BR",
       "ro",
       "sv",
+      "ta",
+      "te",
       "th",
       "tr",
       "uz",
@@ -10746,15 +10755,19 @@
       "et",
       "fi",
       "fr",
+      "gu",
       "hi",
       "hr",
       "hu",
       "id",
       "it",
       "ja",
+      "kn",
       "ko",
       "ky",
+      "ml",
       "mn",
+      "mr",
       "nl",
       "no",
       "pl",
@@ -10762,6 +10775,8 @@
       "pt-BR",
       "ro",
       "sv",
+      "ta",
+      "te",
       "th",
       "tr",
       "uz",
@@ -10772,7 +10787,6 @@
   "settings.governance_validation": {
     "en_value": "Validation Rules",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -10826,6 +10840,7 @@
       "es-MX",
       "fi",
       "fil",
+      "gu",
       "hi",
       "hr",
       "id",
@@ -10838,6 +10853,7 @@
       "pt-BR",
       "ro",
       "sv",
+      "te",
       "th",
       "tr",
       "uz",
@@ -10876,7 +10892,6 @@
   "timeline.flow_intro": {
     "en_value": "A chronological feed of every meaningful event on the project, collected from all modules so you can see what happened, who did it, and when.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -10968,7 +10983,6 @@
   "timeline.flow_step_1": {
     "en_value": "Events are recorded",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11014,7 +11028,6 @@
   "timeline.flow_step_1_desc": {
     "en_value": "Every create, update, status change and deletion across all modules is logged automatically with a timestamp, actor and affected entity.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11060,7 +11073,6 @@
   "timeline.flow_step_2": {
     "en_value": "Browse the feed",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11106,7 +11118,6 @@
   "timeline.flow_step_2_desc": {
     "en_value": "Events appear in reverse chronological order. Click any row to expand its details, including status transitions, metadata and a link to the record.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11152,7 +11163,6 @@
   "timeline.flow_step_3": {
     "en_value": "Filter and search",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11198,7 +11208,6 @@
   "timeline.flow_step_3_desc": {
     "en_value": "Narrow the feed by module, action type or date range. The search bar also matches entity types and reasons across the current page.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11244,7 +11253,6 @@
   "timeline.flow_step_4": {
     "en_value": "Export for audit",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11290,7 +11298,6 @@
   "timeline.flow_step_4_desc": {
     "en_value": "Download the current view as CSV for offline review or compliance reporting. The export includes all visible columns and respects active filters.",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11336,8 +11343,6 @@
   "timeline.flow_title": {
     "en_value": "How the project timeline works",
     "leaked_locales": [
-      "ar",
-      "bg",
       "bn",
       "cs",
       "da",
@@ -11382,7 +11387,6 @@
   "timeline.go_to_record": {
     "en_value": "Go to record",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11428,7 +11432,6 @@
   "timeline.mod_correspondence": {
     "en_value": "Correspondence",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11468,7 +11471,6 @@
   "timeline.mod_deadlines": {
     "en_value": "Deadlines",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11514,7 +11516,6 @@
   "timeline.mod_jobs": {
     "en_value": "Background Jobs",
     "leaked_locales": [
-      "ar",
       "bg",
       "bn",
       "cs",
@@ -11710,6 +11711,7 @@
       "fi",
       "fil",
       "fr",
+      "gu",
       "hi",
       "hr",
       "hu",
@@ -11717,15 +11719,21 @@
       "it",
       "ja",
       "kk",
+      "kn",
       "ko",
       "ky",
+      "ml",
       "mn",
+      "mr",
       "nl",
+      "pa",
       "pl",
       "pt",
       "pt-BR",
       "ro",
       "sv",
+      "ta",
+      "te",
       "th",
       "tr",
       "uk",
