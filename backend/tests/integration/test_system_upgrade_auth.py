@@ -112,7 +112,10 @@ def pip_trap(monkeypatch):
         raise AssertionError("the upgrade route reached pip")
 
     monkeypatch.setattr(main_module, "claim_upgrade", _no_pip)
-    monkeypatch.setattr(main_module, "run_upgrade", _no_pip)
+    # The worker now resolves the release wheel before calling pip. Trap the
+    # new entry point; the old name is kept trapped when a tree still has it.
+    monkeypatch.setattr(main_module, "run_release_upgrade", _no_pip, raising=False)
+    monkeypatch.setattr(main_module, "run_upgrade", _no_pip, raising=False)
 
 
 async def _demo_admin_headers() -> dict[str, str]:
@@ -123,13 +126,11 @@ async def _demo_admin_headers() -> dict[str, str]:
     from app.modules.users.service import create_access_token, hash_password
 
     async with async_session_factory() as session:
-        user = (
-            await session.execute(select(User).where(User.email == "demo@openconstructionerp.com"))
-        ).scalar_one_or_none()
+        user = (await session.execute(select(User).where(User.email == "demo@vastukar.com"))).scalar_one_or_none()
         if user is None:
             user = User(
                 id=uuid.uuid4(),
-                email="demo@openconstructionerp.com",
+                email="demo@vastukar.com",
                 hashed_password=hash_password(uuid.uuid4().hex),
                 full_name="Demo Admin",
                 role="admin",

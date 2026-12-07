@@ -1908,20 +1908,12 @@ function ShellWrapper({
               defaultValue: 'Questions? Email',
             })}{' '}
             <a
-              href="mailto:info@datadrivenconstruction.io"
+              href="mailto:info@vastukar.com"
               className="text-oe-blue hover:underline"
             >
-              info@datadrivenconstruction.io
+              info@vastukar.com
             </a>
           </span>
-          <a
-            href="https://www.gnu.org/licenses/agpl-3.0.html"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:underline"
-          >
-            AGPL-3.0
-          </a>
         </div>
       </footer>
     </div>
