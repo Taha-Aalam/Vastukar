@@ -1,6 +1,6 @@
 # DDC-CWICR-OE: DataDrivenConstruction · OpenConstructionERP
 # Copyright (c) 2026 Artem Boiko / DataDrivenConstruction
-"""OpenConstructionERP CLI - run the platform from the command line.
+"""Vastukar CLI - run the platform from the command line.
 
 The happy path for a new user is two commands:
 
@@ -184,13 +184,10 @@ DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8080
 MIN_PYTHON = (3, 12)
 
-DOCS_URL = "https://openconstructionerp.com/docs"
 # Install and startup messages with what each means and what to do, kept
 # in step with docs/INSTALL_TROUBLESHOOTING.md.
-TROUBLESHOOTING_URL = "https://openconstructionerp.com/install-help"
-ISSUES_URL = "https://github.com/datadrivenconstruction/OpenConstructionERP/issues"
-COMMUNITY_URL = "https://t.me/datadrivenconstruction"
-GITHUB_URL = "https://github.com/datadrivenconstruction/OpenConstructionERP"
+ISSUES_URL = "https://github.com/Taha-Aalam/Vastukar/issues"
+GITHUB_URL = "https://github.com/Taha-Aalam/Vastukar"
 
 logger = logging.getLogger("openestimate.cli")
 
@@ -347,7 +344,7 @@ def print_startup_banner(
     print()
     print(_amber(_BANNER_ART))
     print()
-    print(f"  {bar}  {_bold('OpenConstructionERP is starting')}  {_dim('v' + version)}")
+    print(f"  {bar}  {_bold('Vastukar is starting')}  {_dim('v' + version)}")
     print(f"  {bar}")
     print(f"  {bar}  {_bold('Open in your browser')}")
     print(f"  {bar}     {_amber(url)}")
@@ -357,7 +354,7 @@ def print_startup_banner(
         print(f"  {bar}     {_dim('frontend not bundled, API only at ' + url + '/api/docs')}")
     print(f"  {bar}")
     print(f"  {bar}  {_bold('Log in with the demo account')}")
-    print(f"  {bar}     demo@openconstructionerp.com  {_dim('/')}  DemoPass1234!")
+    print(f"  {bar}     demo@vastukar.com  {_dim('/')}  DemoPass1234!")
     print(f"  {bar}")
     print(f"  {bar}  {_dim('Stop'.ljust(11))} Ctrl+C")
     print(f"  {bar}  {_dim('Start again'.ljust(11))} {_amber('openconstructionerp')}")
@@ -365,7 +362,6 @@ def print_startup_banner(
         f"  {bar}  {_dim('or, anywhere'.ljust(11))} {_amber('python -m openconstructionerp')}  {_dim('(works without PATH)')}"
     )
     print(f"  {bar}  {_dim('Data folder'.ljust(11))} {data_dir}")
-    print(f"  {bar}  {_dim('Need help'.ljust(11))} {DOCS_URL}")
     print()
 
 
@@ -417,7 +413,7 @@ def _setup_env(data_dir: Path, host: str, port: int) -> None:
                 _red(_u("✗ ", "X "))
                 + "Embedded PostgreSQL could not start (already retried a few times). "
                 + _repair_hint(
-                    "Reinstall the package (pip install --upgrade --force-reinstall openconstructionerp), ",
+                    f"Reinstall the package ({_install_advice(force=True)}), ",
                     "Reinstall the app from its installer, ",
                 )
                 + "run 'openconstructionerp doctor' for details, or "
@@ -429,10 +425,9 @@ def _setup_env(data_dir: Path, host: str, port: int) -> None:
                     + str(embedded_pg.resolve_pgdata(data_dir) / "log")
                     + " (and "
                     + str(Path.home() / ".openestimate" / "desktop-launcher.log")
-                    + "). If it keeps happening, send those logs to info@datadrivenconstruction.io."
+                    + "). If it keeps happening, send those logs to info@vastukar.com."
                 )
             )
-            print(_dim(f"  Installation help: {TROUBLESHOOTING_URL}"))
             raise SystemExit(1)
 
     os.environ.setdefault("VECTOR_BACKEND", "lancedb")
@@ -509,6 +504,13 @@ def _no_extra_hint(pip_advice: str) -> str:
     return repair_hint(pip_advice, DESKTOP_NO_EXTRA)
 
 
+def _install_advice(extra: str | None = None, *, force: bool = False) -> str:
+    """The release-wheel install instruction, lazily imported like the hints above."""
+    from app.core.release_install import install_advice  # noqa: PLC0415
+
+    return install_advice(extra, force=force)
+
+
 def check_python_version() -> Check:
     ver = sys.version_info
     if (ver.major, ver.minor) < MIN_PYTHON:
@@ -538,7 +540,7 @@ def check_package_installed() -> Check:
             "running from source checkout (not pip-installed)",
             # A bundle that cannot read its own version is not a source
             # checkout and has nothing to install itself from.
-            _repair_hint("For production use: pip install openconstructionerp"),
+            _repair_hint(f"For production use: {_install_advice()}"),
         )
 
 
@@ -793,7 +795,7 @@ def check_env_overrides() -> Check:
             "DATABASE_URL",
             "warn",
             f"unsupported scheme: {db.split(':', 1)[0]}",
-            "OpenConstructionERP runs only on PostgreSQL. Use postgresql+asyncpg://... "
+            "Vastukar runs only on PostgreSQL. Use postgresql+asyncpg://... "
             "or leave DATABASE_URL unset to use the embedded PostgreSQL.",
         )
     if db.startswith("postgresql"):
@@ -820,7 +822,7 @@ def check_core_tabular_deps() -> list[Check]:
     # Both are base dependencies, so a bundle missing one is damaged rather than
     # merely lean, and repair is the honest advice there.
     hint = _repair_hint(
-        "Cost database import requires pandas + pyarrow. Reinstall with: pip install --upgrade openconstructionerp"
+        "Cost database import requires pandas + pyarrow. Reinstall from the latest release wheel for this install."
     )
     out: list[Check] = []
     for mod in ("pandas", "pyarrow"):
@@ -1000,7 +1002,7 @@ def check_optional_extras(data_dir: Path | None = None) -> list[Check]:
                 label,
                 "warn",
                 missing_msg,
-                _no_extra_hint(f"pip install 'openconstructionerp[{extra}]'"),
+                _no_extra_hint(_install_advice(extra)),
             )
         err = _import_error(mod)
         if err is None:
@@ -1009,7 +1011,7 @@ def check_optional_extras(data_dir: Path | None = None) -> list[Check]:
             label,
             "error",
             f"present but will not import: {err}",
-            _repair_hint(f"pip install --force-reinstall 'openconstructionerp[{extra}]'"),
+            _repair_hint(_install_advice(extra, force=True)),
         )
 
     out: list[Check] = []
@@ -1066,7 +1068,7 @@ def check_optional_extras(data_dir: Path | None = None) -> list[Check]:
                 "PDF takeoff",
                 "error" if both_gone else "warn",
                 f"PDF reader will not import: {broken}",
-                _repair_hint("pip install --force-reinstall --no-cache-dir openconstructionerp"),
+                _repair_hint(_install_advice(force=True)),
             )
         )
 
@@ -1154,7 +1156,7 @@ def check_optional_extras(data_dir: Path | None = None) -> list[Check]:
                 cv_label,
                 "warn",
                 "not installed (geometry detection still works; dimension-text reading disabled)",
-                _no_extra_hint("pip install 'openconstructionerp[cv]'"),
+                _no_extra_hint(_install_advice("cv")),
             )
         )
     elif (cv_err := _import_error("paddleocr")) is not None:
@@ -1163,7 +1165,7 @@ def check_optional_extras(data_dir: Path | None = None) -> list[Check]:
                 cv_label,
                 "error",
                 f"present but will not import: {cv_err}",
-                _repair_hint("pip install --force-reinstall 'openconstructionerp[cv]'"),
+                _repair_hint(_install_advice("cv", force=True)),
             )
         )
     elif not _present("paddle") and not _engine_distribution_installed():
@@ -1282,8 +1284,8 @@ def _run_fatal_preflight(data_dir: Path, host: str, port: int) -> None:
         _red(
             _bold(
                 _u(
-                    "Cannot start OpenConstructionERP — pre-flight checks failed:",
-                    "Cannot start OpenConstructionERP - pre-flight checks failed:",
+                    "Cannot start Vastukar — pre-flight checks failed:",
+                    "Cannot start Vastukar - pre-flight checks failed:",
                 )
             )
         )
@@ -1293,12 +1295,11 @@ def _run_fatal_preflight(data_dir: Path, host: str, port: int) -> None:
         c.print()
     print()
     print(_dim("Run 'openconstructionerp doctor' for full diagnostics."))
-    print(_dim(f"Troubleshooting: {TROUBLESHOOTING_URL}"))
     sys.exit(1)
 
 
 def cmd_serve(args: argparse.Namespace) -> None:
-    """Start the OpenConstructionERP server."""
+    """Start the Vastukar server."""
     data_dir = _data_dir_from_args(args)
 
     # First, before anything native is imported: a crash inside torch, Arrow or
@@ -1351,7 +1352,6 @@ def cmd_serve(args: argparse.Namespace) -> None:
         version = settings.app_version
     except Exception as exc:
         print(_red(f"Failed to load settings: {exc}"))
-        print(_dim(f"Troubleshooting: {TROUBLESHOOTING_URL}"))
         sys.exit(1)
 
     # Print the banner BEFORE uvicorn starts so the user sees it immediately
@@ -1472,7 +1472,6 @@ def cmd_serve(args: argparse.Namespace) -> None:
                     f"  {arrow} Port {args.port} is already in use. Try: openconstructionerp serve --port {args.port + 1}"
                 )
             )
-        print(_dim(f"  {arrow} Installation help: {TROUBLESHOOTING_URL}"))
         sys.exit(1)
     except Exception as exc:  # noqa: BLE001
         _emit_server_fail(exc)
@@ -1480,7 +1479,6 @@ def cmd_serve(args: argparse.Namespace) -> None:
         print()
         print(_red(_bold("Unexpected startup error:")) + f" {type(exc).__name__}: {exc}")
         print(_dim(f"  {arrow} Run 'openconstructionerp doctor' to diagnose."))
-        print(_dim(f"  {arrow} Installation help: {TROUBLESHOOTING_URL}"))
         print(_dim(f"  {arrow} Report this at: {ISSUES_URL}"))
         sys.exit(1)
 
@@ -1692,7 +1690,7 @@ def cmd_init_db(args: argparse.Namespace) -> None:
             _dim(
                 f"  {_u('\u2192', '->')} "
                 + _repair_hint(
-                    "pip install --upgrade --force-reinstall openconstructionerp",
+                    _install_advice(force=True),
                     "Reinstall the app from its installer",
                 )
             )
@@ -1717,7 +1715,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     data_dir = _data_dir_from_args(args)
 
     print()
-    print(_bold(_u("OpenConstructionERP \u2014 doctor", "OpenConstructionERP - doctor")))
+    print(_bold(_u("Vastukar \u2014 doctor", "Vastukar - doctor")))
     print(_dim(f"Checking install at {data_dir}"))
     print()
 
@@ -1733,7 +1731,6 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         print(_red(_bold(f"  {len(errors)} error(s)")) + _dim(f", {len(warns)} warning(s)"))
         print()
         print(_dim("Fix the errors above, then run 'openconstructionerp serve'."))
-        print(_dim(f"Docs: {TROUBLESHOOTING_URL}"))
         sys.exit(1)
     elif warns:
         print(
@@ -1752,7 +1749,7 @@ def cmd_version(_args: argparse.Namespace) -> None:
     """Print version information."""
     version = _resolve_version()
 
-    print(f"OpenConstructionERP v{version}")
+    print(f"Vastukar v{version}")
     print(f"Python {sys.version.split()[0]} ({sys.platform})")
     # This is the line people paste when something is wrong with an install, so
     # each label has to name what it actually shows. "Site-packages" used to be
@@ -1764,29 +1761,32 @@ def cmd_version(_args: argparse.Namespace) -> None:
     print(f"Installed at: {Path(__file__).resolve().parent.parent}")
     print(f"Interpreter: {sys.executable}")
     print(f"Data directory: {DEFAULT_DATA_DIR}")
-    print(f"Docs: {DOCS_URL}")
 
 
 def cmd_upgrade(args: argparse.Namespace) -> None:
-    """Pip-upgrade openconstructionerp inside *this* interpreter's environment.
+    """Install the owner's latest release wheel in *this* interpreter's venv.
 
     Issue #96: users who installed via the Windows installer get a launcher
     (``start.bat``) that points at a private venv under
-    ``%LOCALAPPDATA%\\OpenConstructionERP\\venv``. Running ``pip install
-    --upgrade openconstructionerp`` in any other shell upgrades the user's
-    GLOBAL Python - the venv keeps its old wheel, and the launcher keeps
-    reporting the old version even though pip claims success. This command
-    avoids the trap by always invoking ``sys.executable -m pip`` so the
-    upgrade lands in the same env that ``serve`` runs in.
+    ``%LOCALAPPDATA%\\Vastukar\\venv``. Installing into any other interpreter
+    changes the wrong Python - the venv keeps its old wheel, and the launcher
+    keeps reporting the old version. This command always uses ``sys.executable``
+    so the wheel lands in the same env that ``serve`` runs in.
+
+    The wheel is downloaded from the latest GitHub release of this repository,
+    verified against that release's published checksum, and installed as a
+    local file. Nothing here resolves the upstream package on PyPI.
     """
+    import shutil
     import subprocess
 
     # Imported here, not at module scope: this file keeps its top-level imports
     # to the standard library so the CLI starts fast.
-    from app.core.self_upgrade import RELEASES_URL, is_frozen_build
+    from app.core.release_install import RELEASES_URL, prepare_release_install
+    from app.core.self_upgrade import is_frozen_build
 
     print()
-    print(_bold(_u("OpenConstructionERP \u2014 upgrade", "OpenConstructionERP - upgrade")))
+    print(_bold(_u("Vastukar \u2014 upgrade", "Vastukar - upgrade")))
 
     # In the PyInstaller desktop build ``sys.executable`` is the frozen binary,
     # not an interpreter, so the tokens below would come straight back into this
@@ -1831,25 +1831,30 @@ def cmd_upgrade(args: argparse.Namespace) -> None:
         print(_dim("Close the app (or stop `openconstructionerp serve`), then run this again."))
         sys.exit(1)
 
-    target = "openconstructionerp"
-    if args.version:
-        target = f"openconstructionerp=={args.version}"
-
     print(_dim(f"Interpreter: {sys.executable}"))
-    print(_dim(f"Installing:  {target}"))
+    print(_dim(f"Release:     {RELEASES_URL}"))
     print()
 
-    cmd = [sys.executable, "-m", "pip", "install", "--upgrade", target]
     try:
+        cmd, _released, scratch = prepare_release_install(args.version)
+    except Exception as exc:  # noqa: BLE001 - an operator at a shell can read this
+        print(_red(f"Could not prepare the release wheel: {exc}"))
+        sys.exit(1)
+
+    try:
+        print(_dim(f"Installing:  {cmd[-1]}"))
+        print()
         result = subprocess.run(cmd, check=False)
     except FileNotFoundError as exc:
         print(_red(f"pip not found in this interpreter: {exc}"))
         sys.exit(1)
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
 
     if result.returncode != 0:
         print()
         print(_red(_bold(f"  Upgrade failed (exit {result.returncode})")))
-        print(_dim("Try: python -m pip install --upgrade openconstructionerp"))
+        print(_dim(f"Try again from {RELEASES_URL}"))
         sys.exit(result.returncode)
 
     new_version = _resolve_version()
@@ -1882,7 +1887,7 @@ def _resolve_version() -> str:
     that way has no ``default``: pydantic stores the ``PydanticUndefined``
     sentinel there. That sentinel has a ``__str__``, so the old code did not
     raise and did not fall through to "unknown" either. It printed
-    ``OpenConstructionERP vPydanticUndefined`` at the one moment that path
+    ``Vastukar vPydanticUndefined`` at the one moment that path
     exists for. Both branches are kept because either declaration is
     legitimate and this function must not break the next time somebody changes
     which one is used.
@@ -1922,7 +1927,7 @@ def print_welcome(*, next_command_hint: bool = True) -> None:
     print()
     print(_amber(_BANNER_ART))
     print()
-    print(f"  {_bold('OpenConstructionERP')} {_dim('v' + version)}")
+    print(f"  {_bold('Vastukar')} {_dim('v' + version)}")
     print(f"  {_dim('Open-source construction cost estimation platform')}")
     print()
     if next_command_hint:
@@ -1938,14 +1943,12 @@ def print_welcome(*, next_command_hint: bool = True) -> None:
     print(f"  {bar}")
     print(f"  {bar}  {_bold('Then log in')}")
     print(f"  {bar}     {_amber(url)}")
-    print(f"  {bar}     demo@openconstructionerp.com  {_dim('/')}  DemoPass1234!")
+    print(f"  {bar}     demo@vastukar.com  {_dim('/')}  DemoPass1234!")
     print()
     print(f"  {_dim('Advanced:')}  openconstructionerp serve {_dim('|')} init-db {_dim('|')} doctor {_dim('|')} --help")
     print()
-    print(f"  {_bold('Help and community')}")
-    print(f"    {_dim('Docs'.ljust(10))} {DOCS_URL}")
+    print(f"  {_bold('Help')}")
     print(f"    {_dim('GitHub'.ljust(10))} {GITHUB_URL}")
-    print(f"    {_dim('Community'.ljust(10))} {COMMUNITY_URL} {_dim('(Telegram)')}")
     print()
     if next_command_hint:
         print(
@@ -2624,7 +2627,7 @@ steps:
     title_i18n:
       en: "Welcome"
     body_i18n:
-      en: "This OpenConstructionERP install is pre-configured by {partner}. Replace these placeholder steps with your own onboarding flow."
+      en: "This Vastukar install is pre-configured by {partner}. Replace these placeholder steps with your own onboarding flow."
 
   - id: done
     kind: summary
@@ -2636,7 +2639,7 @@ steps:
 """
 
 _PACK_README = """\
-# {slug} - OpenConstructionERP partner pack
+# {slug} - Vastukar partner pack
 
 This is a declarative partner pack (Shape A). It carries only presets:
 branding, default locale, currency/tax defaults, module visibility and an
@@ -2854,11 +2857,11 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="openconstructionerp",
         description=(
-            "OpenConstructionERP, open-source construction cost estimation platform.\n\n"
+            "Vastukar, open-source construction cost estimation platform.\n\n"
             "Quick start, one command does everything:\n"
             "    openconstructionerp\n\n"
             "It creates the local database, loads the demo data, starts the server\n"
-            "and opens http://127.0.0.1:8080 (demo@openconstructionerp.com / DemoPass1234!)."
+            "and opens http://127.0.0.1:8080 (demo@vastukar.com / DemoPass1234!)."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -2885,7 +2888,7 @@ def _build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command")
 
     # serve
-    serve_p = subparsers.add_parser("serve", help="Start the OpenConstructionERP server")
+    serve_p = subparsers.add_parser("serve", help="Start the Vastukar server")
     _add_common_server_args(serve_p)
     serve_p.add_argument("--open", action="store_true", help="Open browser after startup")
     serve_p.add_argument("--quiet", action="store_true", help="Suppress banner and info logs")
@@ -3025,7 +3028,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "module",
         help="Install, list, or uninstall modules",
         description=(
-            "Manage OpenConstructionERP modules.\n\n"
+            "Manage Vastukar modules.\n\n"
             "    openconstructionerp module install <archive.zip> [--force]\n"
             "    openconstructionerp module list\n"
             "    openconstructionerp module uninstall <name> [--force]\n\n"
@@ -3059,7 +3062,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "pack",
         help="Scaffold and manage partner packs",
         description=(
-            "Manage OpenConstructionERP partner packs (declarative preset bundles).\n\n"
+            "Manage Vastukar partner packs (declarative preset bundles).\n\n"
             "    openconstructionerp pack new <slug> [--out DIR] [--force]\n\n"
             "Emits a minimal, valid pack folder (manifest.json + logo + onboarding\n"
             "+ README). Drop the folder (or a .zip of it) into <data-dir>/packs/ and\n"
