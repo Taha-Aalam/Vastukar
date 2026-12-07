@@ -24,7 +24,6 @@ import React from "react";
 
 import { PLAYBOOKS } from "./playbooks";
 import { CasesPage } from "./CasesPage";
-import { FEATURED_ARTICLE_COVER, FEATURED_ARTICLE_URL } from "./FeaturedArticle";
 
 /* ── Stable `t` (same rationale as casesProjectContext.test.tsx: the shared
    setup mock mints a fresh `t` per call, and CasesList's render-time window
@@ -65,6 +64,14 @@ vi.mock("@/app/i18n", () => ({
   CORE_LANGUAGES: [{ code: "en", name: "English", flag: "gb", country: "gb" }],
   EXTRA_LANGUAGES: [],
   SUPPORTED_LANGUAGES: [
+    { code: "en", name: "English", flag: "gb", country: "gb" },
+  ],
+  // The real module exports the full registry beside the offered subset, and
+  // `homeMarketForLanguage` reads the registry: a language's country is a fact
+  // about the language, not about what the picker currently offers. A mock that
+  // omits this makes `CasesList` throw while rendering, which Vitest reports as
+  // a missing export rather than as a test failure.
+  ALL_LANGUAGES: [
     { code: "en", name: "English", flag: "gb", country: "gb" },
   ],
   getLanguageByCode: () => ({
@@ -178,31 +185,28 @@ beforeEach(() => {
 });
 
 describe("featured article", () => {
-  it("opens the Cases page, linking out to the article in a new tab", () => {
+  it("renders the Cases feature panel without an external link", () => {
     render(
       <MemoryRouter initialEntries={["/cases"]}>
         <CasesPage />
       </MemoryRouter>,
     );
     const link = screen.getByTestId("cases-featured-article");
-    expect(link.getAttribute("href")).toBe(FEATURED_ARTICLE_URL);
-    expect(link.getAttribute("target")).toBe("_blank");
-    expect(link.getAttribute("rel")).toContain("noopener");
+    expect(link.getAttribute("href")).toBeNull();
+    expect(link.tagName.toLowerCase()).toBe("div");
     expect(link.textContent).toContain("Uberization of Construction");
-    expect(link.textContent).toContain("Read the article");
+    expect(link.textContent).not.toContain("Read the article");
   });
 
-  it("draws its own panel when the cover cannot load", () => {
+  it("draws its own panel instead of a remote cover image", () => {
     render(
       <MemoryRouter initialEntries={["/cases"]}>
         <CasesPage />
       </MemoryRouter>,
     );
-    const link = screen.getByTestId("cases-featured-article");
-    const cover = link.querySelector("img")!;
-    expect(cover.getAttribute("src")).toBe(FEATURED_ARTICLE_COVER);
-    fireEvent.error(cover);
-    expect(link.querySelector("img")).toBeNull();
+    const panel = screen.getByTestId("cases-featured-article");
+    expect(panel.querySelector("img")).toBeNull();
+    expect(panel.querySelector('[aria-hidden="true"]')).not.toBeNull();
   });
 });
 
