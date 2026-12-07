@@ -62,6 +62,7 @@ import { SectionIntro } from '@/features/validation';
 import { fetchProjectList } from '@/shared/lib/projectList';
 import { useToastStore } from '@/stores/useToastStore';
 import { useProjectContextStore } from '@/stores/useProjectContextStore';
+import { usePreferencesStore } from '@/stores/usePreferencesStore';
 import {
   fetchPunchItems,
   fetchPunchSummary,
@@ -111,7 +112,6 @@ function punchPinTone(item: PunchItem): FieldMapPin['tone'] {
 }
 import { isDateOnlyPast } from '@/shared/lib/dates';
 import { IssueHubLink } from '@/features/issues/IssueHubLink';
-import { VideoHint } from '@/features/videos/VideoHint';
 
 // The pin board pulls in the PDF renderer (pdfjs-dist), which is heavy. Keep it
 // off the punchlist page's initial chunk so users who only use the list and
@@ -1330,7 +1330,9 @@ export function PunchListPage() {
           resolved_at: null,
           verified_at: null,
           rework_cost: data.rework_cost ?? null,
-          rework_cost_currency: data.rework_cost_currency ?? 'USD',
+          // Blank currency follows the account preference (INR by default);
+          // existing rework_cost amounts are never re-denominated.
+          rework_cost_currency: data.rework_cost_currency ?? usePreferencesStore.getState().currency ?? 'INR',
         }),
       }),
     onSuccess: (created) => {
@@ -1638,7 +1640,6 @@ export function PunchListPage() {
                 });
               }}
             />
-            <VideoHint topic="punch-list" className="self-center" />
             <Button
               variant="primary"
               size="sm"
