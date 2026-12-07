@@ -75,7 +75,7 @@ _TRUTHY = {"1", "true", "yes", "on"}
 _FALSY = {"0", "false", "no", "off"}
 
 #: Support contact surfaced (in the log) when embedded PostgreSQL cannot start.
-_CONTACT_EMAIL = "info@datadrivenconstruction.io"
+_CONTACT_EMAIL = "info@vastukar.com"
 
 #: Name of the logger ``pixeltable-pgserver`` writes everything through. Both of
 #: its emitters (``postgres_server`` and ``pgexec``) take this one name, so a
@@ -229,11 +229,11 @@ def boot(data_dir: Path | str) -> bool:
         # cannot import it is damaged rather than merely lean. DESKTOP_REPAIR
         # and not DESKTOP_NO_EXTRA: the latter would tell the reader this build
         # never carried the package, which is the opposite of what is wrong.
+        from app.core.release_install import install_advice  # noqa: PLC0415
         from app.core.self_upgrade import repair_hint  # noqa: PLC0415
 
         hint = repair_hint(
-            "reinstall the package: pip install --upgrade --force-reinstall "
-            "openconstructionerp, or install pixeltable-pgserver directly"
+            f"reinstall the package: {install_advice(force=True)}, or install pixeltable-pgserver directly"
         )
         emit_stage(
             "pg",
@@ -1922,7 +1922,7 @@ def windows_path_limit_problem(pgdata: Path | str) -> PathTooLong | None:
             _PGINSTALL_LONGEST_RELATIVE,
             "The PostgreSQL that ships with this application sits too deep in the filesystem "
             "for Windows to let it open its own files.",
-            "Install OpenConstructionERP somewhere shorter, for example C:\\OpenConstructionERP, and this goes away.",
+            "Install Vastukar somewhere shorter, for example C:\\OpenConstructionERP, and this goes away.",
         )
         if install_problem is not None:
             if data_problem is None:
