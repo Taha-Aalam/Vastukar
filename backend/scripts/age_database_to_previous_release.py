@@ -52,9 +52,10 @@ Environment:
     DATABASE_SYNC_URL        Required. Sync URL of the same database.
     OE_UPGRADE_AGED_STATE    Required. Path to write the handover JSON to.
     OE_UPGRADE_TABLE_FLOOR   Optional. Minimum table count, default 500.
-                             Release 15.3.1 builds 624 oe_* tables; the floor
-                             is there to catch a half-imported install, not to
-                             track the exact number.
+                             Release 14.8.1 declares 595 oe_* tables in its
+                             models; the floor is there to catch a
+                             half-imported install, not to track the exact
+                             number.
 
 Exit code 0 on success, 1 on any failed check.
 """

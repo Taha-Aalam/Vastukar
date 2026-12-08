@@ -1821,13 +1821,19 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     env:
-      # The release the database is aged to. Deliberately the last patch of the
-      # PREVIOUS minor rather than the newest release: a user who upgrades has
-      # almost always skipped patches, and the newest release is frequently
-      # identical in schema to the working tree. Measured, at the time this job
-      # was written: v15.4.0..HEAD adds zero migration revisions and changes
-      # zero model files, so a pin at 15.4.0 would leave this job with nothing
-      # at all to heal. From 15.3.0 there are eight columns across six tables.
+      # The release the database is aged to. It must be a version that exists
+      # on PyPI: this pin was 15.3.0, which was never published there (the
+      # index jumps 14.8.1 -> 15.9.0, and pip fails this job in under a minute
+      # with "No matching distribution found"). 14.8.1 is the last real
+      # publication on the old side of the 15.4.0 boundary the rest of this
+      # comment describes, so it exercises exactly the cohort this lane was
+      # written for: a wheel with no alembic.ini, whose databases record no
+      # revision at all. Deliberately an old release rather than the newest:
+      # a user who upgrades has almost always skipped patches, and the newest
+      # release is frequently identical in schema to the working tree.
+      # Measured, at the time this job was written: v15.4.0..HEAD adds zero
+      # migration revisions and changes zero model files, so a pin at 15.4.0
+      # would leave this job with nothing at all to heal.
       #
       # Moving this pin BACKWARDS is always safe; it only widens what is
       # covered. Moving it FORWARDS has two failure modes, and both are loud
@@ -1848,9 +1854,8 @@ jobs:
       # and the pin is easy to read as a version choice rather than a scope
       # choice. There are three cohorts and this lane exercises exactly one.
       #   COVERED - arrives with NO revision recorded, because the wheel it came
-      #     from shipped no alembic.ini. The current code stamps it at head on
-      #     boot and alembic_head_matches reads true afterwards. That is the
-      #     15.3.0 cohort, and it is the whole of what this job proves.
+      #     from shipped no alembic.ini. That is the pre-15.4.0 cohort this
+      #     pin (14.8.1) belongs to, and it is the whole of what this job proves.
       #   NOT COVERED - arrives already stamped at an OLDER revision, which is
       #     every install from 15.4.0 onward. Nothing advances that stamp, so
       #     alembic_head_matches reads false in perpetuity, and the replay an
@@ -1871,7 +1876,7 @@ jobs:
       # dimension plus a per-cohort branch in check 4, not a new job. Not done
       # here: widening the DDL gate was the task, and changing what the
       # verifier asserts about a shipped behaviour is a separate decision.
-      OE_UPGRADE_FROM_VERSION: "15.3.0"
+      OE_UPGRADE_FROM_VERSION: "14.8.1"
       OE_UPGRADE_AGED_STATE: ${{ github.workspace }}/aged-database-state.json
       DATABASE_URL: postgresql+asyncpg://oe:oe@localhost:5432/openconstructionerp_upgrade
       DATABASE_SYNC_URL: postgresql+psycopg2://oe:oe@localhost:5432/openconstructionerp_upgrade
