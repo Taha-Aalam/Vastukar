@@ -758,3 +758,635 @@ Files changed in this step:
 - frontend/src/features/modules/RequestCustomModuleDialog.tsx (alt through t('app.name'))
 - frontend/src/shared/ui/BIMViewer/SelectionSetsStore.ts
 - frontend/vite.config.ts
+
+
+## Divergences — upstream-facing surface removal + India default market
+
+Removes the upstream-facing surfaces the owner called out, and makes India the
+default market. Display removal only: backend endpoints, functional version
+strings (API / data-format / package versions), detection logic and the
+licence/attribution files are untouched. The accompanying report-only audit of
+every remaining outward pointer is posted on the pull request.
+
+Full audit document (Part 2): [docs/upstream-pointer-audit.md](docs/upstream-pointer-audit.md).
+
+What changed:
+
+1. Sidebar: removed the GitHub and Community (Telegram) footer entries, the
+   "+ Add module" developer-guide tile and the "Request a custom module" tile.
+   The developer-guide page stays (it has other entry points); the
+   RequestCustomModuleDialog was removed because the sidebar tile was its only
+   entry point. The footer show/hide prefs lost their github/community items.
+2. Support Us: removed SupportUsButton and its "Help Vastukar grow" modal, the
+   ReviewPromptCard (same star/review surface) and the useReviewPromptStore
+   that only they consumed, plus every mount point (Header, AppLayout).
+3. Version / update UI: removed UpdateChecker (sidebar card + badge, Settings
+   and About inline notices, About "Check for updates"), the About and
+   ClassicAuth version lines, the dashboard "Welcome to v…" dialog and the
+   dashboard API-status version detail, and the WhatsNewCard release banner.
+   The backend /api/system/version-check endpoint is left in place.
+4. Logo click: the sidebar brand/wordmark now navigates client-side to the home
+   route ("/") instead of opening vastukar.com. Login/register wordmarks were
+   already non-linked.
+5. Default market: a first run with no stored preference and no detected
+   country now defaults to India (country "in", the India preset, HI_MUMBAI
+   cost base, govt-building-delhi demo) instead of the United States. Changed
+   DEFAULT_COUNTRY_PACK, LANG_TO_REGION.en, the getSuggestedRegion fallback,
+   the suggestDataSetup locale guess, LANG_TO_DEMO.en / DEFAULT_DEMO, and the
+   dashboard cases-card no-answer fallback. Detection (browser region, chosen
+   language's country, applied pack) and explicit choices still outrank it.
+
+Locale rule: every removed key was dropped from ALL 45 bundles in
+frontend/src/app/locales/ (regional variants carry only diffs, so per-file
+counts differ). The whatsnew.* keyspace was deliberately KEPT: it is pinned by
+profileMenuClaims.test.ts and its banner is gone, so the keys are inert. Two
+stale allowlist entries (update.installer_size, update.method_pip) were removed
+from scripts/i18n_leak_allowlist.json.
+
+Removed locale keys (116), by namespace:
+
+- `about.*` (7): `about.check_updates`, `about.check_updates_available`, `about.check_updates_checking`, `about.check_updates_current`, `about.check_updates_disabled`, `about.check_updates_failed`, `about.check_updates_hint`
+- `dashboard.*` (4): `dashboard.update_continue`, `dashboard.update_rerun_setup`, `dashboard.update_welcome_body`, `dashboard.update_welcome_title`
+- `modules.*` (24): `modules.request_card_community_body`, `modules.request_card_community_bullet1`, `modules.request_card_community_bullet2`, `modules.request_card_community_bullet3`, `modules.request_card_community_cta`, `modules.request_card_community_tag`, `modules.request_card_community_title`, `modules.request_card_private_body`, `modules.request_card_private_bullet1`, `modules.request_card_private_bullet2`, `modules.request_card_private_bullet3`, `modules.request_card_private_cta`, `modules.request_card_private_tag`, `modules.request_card_private_title`, `modules.request_chip_analytics`, `modules.request_chip_data`, `modules.request_chip_integration`, `modules.request_chip_tools`, `modules.request_examples_label`, `modules.request_eyebrow`, `modules.request_footer_diy`, `modules.request_footer_diy_cta`, `modules.request_hero_subtitle`, `modules.request_hero_title`
+- `nav.*` (4): `nav.add_module`, `nav.add_module_hint`, `nav.request_custom_module`, `nav.request_custom_module_hint`
+- `review_ask.*` (9): `review_ask.aria_label`, `review_ask.body`, `review_ask.g2`, `review_ask.github`, `review_ask.later`, `review_ask.linkedin`, `review_ask.never`, `review_ask.title`, `review_ask.x`
+- `settings.*` (1): `settings.update_available_inline`
+- `sidebar.*` (4): `sidebar.community_title`, `sidebar.github_repo`, `sidebar.join_telegram`, `sidebar.telegram_community`
+- `support.*` (27): `support.action_case_study_body`, `support.action_case_study_tag`, `support.action_case_study_title`, `support.action_donate_body`, `support.action_donate_title`, `support.action_review_body`, `support.action_review_tag`, `support.action_review_title`, `support.action_share_body`, `support.action_share_title`, `support.action_star_body`, `support.action_star_title`, `support.button_aria`, `support.button_label`, `support.button_tooltip`, `support.donate_github`, `support.donate_paypal`, `support.donate_perk_line`, `support.inside_track_link`, `support.modal_subtitle`, `support.modal_title`, `support.see_contributors`, `support.share_copied`, `support.share_copy`, `support.share_linkedin`, `support.share_twitter`, `support.thanks`
+- `update.*` (36): `update.apply_now`, `update.apply_now_button`, `update.changes_count`, `update.changes_count_short`, `update.currently_on`, `update.details`, `update.download_installer`, `update.download_installer_hint`, `update.error`, `update.error_hint`, `update.got_it`, `update.group_fixed`, `update.group_new`, `update.group_polished`, `update.how_to_update`, `update.installed`, `update.installer_size`, `update.method_installer`, `update.method_installer_advice`, `update.method_pip`, `update.method_pip_sub`, `update.method_source`, `update.method_source_sub`, `update.more_count`, `update.new_available`, `update.one_click_sub`, `update.one_click_title`, `update.open_details`, `update.open_release_page`, `update.popup_title`, `update.release_notes`, `update.running`, `update.runtime_blocked_demo`, `update.runtime_blocked_disabled`, `update.show_log`, `update.whats_new`
+
+Files changed in this step:
+
+- DOWNSTREAM.md
+- frontend/src/app/App.tsx (comment only)
+- frontend/src/app/layout/AppLayout.tsx
+- frontend/src/app/layout/CustomBranding.tsx
+- frontend/src/app/layout/Header.tsx
+- frontend/src/app/layout/Sidebar.tsx
+- frontend/src/app/layout/Sidebar.footer.test.tsx
+- frontend/src/app/layout/Sidebar.learn.test.tsx
+- frontend/src/app/layout/Sidebar.menuModes.test.tsx
+- frontend/src/app/layout/Sidebar.packMenu.test.tsx
+- frontend/src/app/layout/Sidebar.pinned.test.tsx
+- frontend/src/app/layout/Sidebar.quantityRules.test.tsx
+- frontend/src/app/layout/Sidebar.workspace.test.tsx
+- frontend/src/features/about/AboutPage.tsx
+- frontend/src/features/auth/ClassicAuth.tsx
+- frontend/src/features/dashboard/DashboardMarketCasesCard.tsx
+- frontend/src/features/dashboard/DashboardPage.tsx
+- frontend/src/features/onboarding/OnboardingWizard.tsx
+- frontend/src/features/onboarding/__tests__/StepFinish.workspace.test.tsx
+- frontend/src/features/onboarding/__tests__/browserRegionDefaults.test.ts
+- frontend/src/features/onboarding/__tests__/countryOffer.test.ts
+- frontend/src/features/onboarding/countryOffer.ts (comment only)
+- frontend/src/features/onboarding/countryPacks.ts
+- frontend/src/features/settings/SettingsPage.tsx
+- frontend/src/features/settings/SidebarFooterCard.tsx
+- frontend/src/shared/lib/footerPrefs.ts
+- frontend/src/shared/ui/HeaderNewsButton.tsx (comment only)
+- frontend/src/shared/ui/ProductTour.tsx (comment only)
+- scripts/i18n_leak_allowlist.json
+- frontend/src/app/locales/{ar,bg,bn,cs,da,de,el,en-US,en,es-CL,es-CO,es-MX,es,
+  et,fa,fi,fil,fr,he,hi,hr,hu,id,it,ja,kk,ko,ky,mn,nl,no,pl,pt-BR,pt,ro,ru,sv,
+  th,tr,uk,ur,uz,vi,zh}.ts (45 bundles; en-GB.ts carried none of the keys)
+
+Files deleted in this step:
+
+- frontend/src/app/layout/SupportUsButton.tsx
+- frontend/src/app/layout/SupportUsButton.test.tsx
+- frontend/src/features/modules/RequestCustomModuleDialog.tsx
+- frontend/src/features/modules/__tests__/RequestCustomModuleDialog.test.tsx
+- frontend/src/shared/ui/ReviewPromptCard.tsx
+- frontend/src/shared/ui/ReviewPromptCard.test.tsx
+- frontend/src/shared/ui/UpdateChecker.tsx
+- frontend/src/shared/ui/WhatsNewCard.tsx
+- frontend/src/shared/ui/__tests__/checkForUpdatesButton.test.tsx
+- frontend/src/shared/ui/__tests__/updateBadge.test.tsx
+- frontend/src/shared/ui/__tests__/updateNotice.test.tsx
+- frontend/src/shared/ui/__tests__/whatsNewCardDismiss.test.tsx
+- frontend/src/stores/useReviewPromptStore.ts
+- frontend/src/stores/useReviewPromptStore.test.ts
+
+## Divergences — owner decisions from the upstream-pointer audit (TOP 1–3)
+
+Implements the three highest-attention owner decisions in
+`docs/upstream-pointer-audit.md`. Behaviour and destinations only: package
+names, import paths, API routes, database names, environment variables and the
+licence/attribution files are unchanged.
+
+### FIX 1 — Report a Bug: trim the address tail
+
+`buildBugReportUrl` now strips everything from `?` or `#` onward from both URLs
+it writes into the public issue body (the `Page` line and the `Error page`
+line). The path itself stays. The user agent, app version, component, UI locale,
+build fingerprint, captured-at and the already-anonymized error text are
+untouched, as is the GitHub channel itself.
+
+Files changed:
+
+- frontend/src/app/layout/Header.tsx
+- frontend/src/app/layout/BugReportMenu.test.tsx (new case: `?token=…&id=…#frag`
+  on both the current page and the captured error; asserts no query key, value
+  or fragment survives anywhere in the body)
+
+### FIX 2 — Upgrade channel: own GitHub releases instead of upstream PyPI
+
+Version check (`GET /api/system/version-check`) now reads only the latest
+release of `Taha-Aalam/Vastukar`; the PyPI lookup for the upstream package is
+gone. The 24-hour cache, `force=true`, the opt-out and the admin state are
+unchanged. Apply-update (`POST /api/system/upgrade`) and `openconstructionerp
+upgrade` now download the wheel attached to that release, verify its checksum
+and install the downloaded file with the same interpreter. Every existing gate
+is unchanged: admin role, `ALLOW_RUNTIME_UPGRADE` off by default, demo-account
+refusal, frozen-build refusal and the embedded-PostgreSQL guard on forced
+reinstalls.
+
+Checksum mechanism: the release workflow attaches `SHA256SUMS.txt` in
+`sha256sum` format; the installer downloads that manifest from the same release,
+matches the wheel's filename, and compares SHA-256 before pip is invoked. If no
+manifest is published it falls back to GitHub's per-asset `sha256:` digest, and
+if neither exists it installs unverified. A mismatch aborts before pip starts.
+
+Release side: `release.yml` builds the frontend, builds the backend wheel on the
+tag, writes `SHA256SUMS.txt` and attaches both to the GitHub Release.
+`pypi-publish.yml` is retired (dispatch-only notice, no publish job, no PyPI
+environment or token); the filename is kept because repository tests reference
+it. The wheel size gate that used to live in `pypi-publish.yml` moved into
+`release.yml` alongside the wheel build, and `scripts/check_pypi_runway.py` now
+extracts it from there; its unit test was updated. No release or tag was cut in
+this change.
+
+Files changed:
+
+- backend/app/core/release_install.py (new)
+- backend/app/core/self_upgrade.py
+- backend/app/main.py
+- backend/app/cli.py
+- backend/app/modules/costs/router.py
+- backend/tests/pg/test_version_check_release_metadata.py
+- backend/tests/unit/test_upgrade_path_has_no_pypi_reference.py (new)
+- backend/tests/unit/test_operator_hints_reach_the_desktop_reader.py
+- backend/tests/integration/test_system_upgrade_auth.py
+- .github/workflows/release.yml
+- .github/workflows/pypi-publish.yml
+
+### FIX 3 — Desktop shell: Vastukar brand and own release/support destinations
+
+Destination substitutions (old → new):
+
+- `datadrivenconstruction/OpenConstructionERP` → `Taha-Aalam/Vastukar`
+  (update checker repo constant, API URL by interpolation, release URLs, notice
+  text and test payloads).
+- `OpenConstructionERP-Desktop` → `Vastukar-Desktop` (update-check UA token).
+- `info@datadrivenconstruction.io` → `info@vastukar.com` (startup-failure and
+  help dialogs plus their tests).
+- `https://openconstructionerp.com/install-help` → `https://vastukar.com/contact`
+  (startup-failure and help dialogs, desktop README, and their tests).
+- Product name in window title, tray tooltip, installer strings, binary
+  metadata and user-visible dialog/log strings → `Vastukar`.
+
+`desktop/src-tauri/tauri.conf.json`: `productName` → `Vastukar`,
+`identifier` → `io.vastukar.desktop`, `mainBinaryName` → `Vastukar`, window
+title and tray tooltip → `Vastukar`, publisher/copyright/description strings →
+Vastukar. **Identifier migration flag:** changing `io.openconstructionerp.desktop`
+to `io.vastukar.desktop` changes the OS-level app identity. Windows treats the
+new value as a different app (separate install, Start-menu entry and registry
+tree), and macOS treats it as a different bundle id, so existing installs do
+not upgrade in place; the owner needs a migration/uninstall note for existing
+users. A Tauri build rewrites `gen/schemas/capabilities.json`; that generated
+file was not hand-edited here.
+
+The frontend desktop bridge (`frontend/src/shared/lib/desktop.ts`,
+`frontend/src/features/file-manager/lib/tauri.ts`) has no upstream destination
+or name outside the excluded `DDC-CWICR-OE` code-comment headers, so it was not
+changed and web-app behaviour is unchanged. Internal filesystem identifiers
+(`%LOCALAPPDATA%\OpenConstructionERP\extract`, `/etc/openconstructionerp`,
+`openconstructionerp-server` sidecar name, CLI command names) are unchanged by
+the standing rule.
+
+Branding assets: `desktop/src-tauri/icons/` already carries the Vastukar-style
+blue bar-chart mark with no upstream wordmark, and the flat source PNG exists at
+`frontend/public/brand/vastukar-logo.png`; no binary artwork was changed here.
+For a pixel-exact match the owner must regenerate the whole set from that source
+(`32x32.png`, `64x64.png`, `128x128.png`, `128x128@2x.png`, `icon.png`,
+`icon.ico`, `icon.icns`, the Square*/Store logos, and the ios/android trees).
+
+Signing (report only, no credentials touched): `desktop-release.yml` references
+`ARTIFACT_SIGNING_ENDPOINT`, `ARTIFACT_SIGNING_ACCOUNT`,
+`ARTIFACT_SIGNING_PROFILE`, `ARTIFACT_SIGNING_TENANT_ID`,
+`ARTIFACT_SIGNING_CLIENT_ID` and `ARTIFACT_SIGNING_CLIENT_SECRET` — the Azure
+Trusted Signing / code-signing account belonging to DataDrivenConstruction, the
+upstream owner, not to Vastukar. macOS currently uses ad-hoc signing with
+`signingIdentity: "-"`. `release-signing.yml` uses Sigstore/cosign keyless OIDC
+issued to the upstream GitHub identity, and its verification snippet still
+names `datadrivenconstruction/OpenConstructionERP`. Before a signed Vastukar
+installer can ship, the owner must obtain their own signing account/certificate
+and Azure credentials and repoint those references; none were invented or
+imported here.
+
+Out of scope but noted for the owner (documentation, not desktop code): upstream
+contact/help links remain in `docs/desktop/INSTALL.md`,
+`docs/desktop/WINDOWS_BLOCKED.md`, `docs/desktop/MACOS_NOTARIZATION.md` and
+`docs/desktop/WINDOWS_SIGNING.md` (plus their `.de.md`/`.ru.md` variants). The
+audit's entries 67–68 name only `desktop/src-tauri/*` and `desktop/README.md`,
+so these were left unchanged by instruction scope.
+
+Files changed:
+
+- desktop/src-tauri/tauri.conf.json
+- desktop/src-tauri/Cargo.toml
+- desktop/src-tauri/src/update_check.rs
+- desktop/src-tauri/src/main.rs
+- desktop/src-tauri/src/server_config.rs
+- desktop/src-tauri/capabilities/default.json
+- desktop/src-tauri/windows/hooks.nsh
+- desktop/src-tauri/windows/installer.nsi
+- desktop/README.md
+- desktop/build-sidecar.sh
+- desktop/pyinstaller.spec
+- DOWNSTREAM.md
+
+## Addendum (same PR) — printed install hints
+
+Owner decision: every string **printed to users** that instructs installing the
+package from PyPI now points at Fix 2's real install path. A single helper,
+`app.core.release_install.install_advice(extra=None, force=False)`, produces the
+wording: download the wheel attached to the latest `Taha-Aalam/Vastukar` GitHub
+release, check it against that release's `SHA256SUMS.txt`, then install the
+downloaded file with `pip install --upgrade <downloaded-wheel[extra].whl>`. It
+names no index-resolvable package, so following it cannot install upstream.
+
+Honesty check: extras were the one index-only shape. They are preserved as an
+extra on the local wheel path, and that was verified end to end rather than by
+parser inspection alone: a minimal wheel with `Provides-Extra: semantic` and a
+`Requires-Dist: …; extra == "semantic"` dependency, installed with
+`pip install --dry-run --no-index "<wheel>.whl[semantic]"`, failed with
+"Could not find a version that satisfies the requirement … (from
+tinyprobe[semantic])" — i.e. pip did resolve the extra from the local wheel;
+the same wheel without the suffix installed cleanly. A reviewer's contrary
+result came from a dry run with `--no-deps`, which suppresses exactly the
+resolution being tested, and is recorded as refuted-with-evidence. No hint had
+to be deleted for lack of a working equivalent. Two adjacent pieces of wording
+were dropped as no longer meaningful: `--no-cache-dir` on a reinstall (a local
+wheel does not consult the index cache), and the bare "or download from
+vastukar.com" alternative in the exported bundle README (it named no working
+source; the release URL replaces it).
+
+The 38 backend locale resources under
+`backend/app/modules/cost_match/messages/*.json` also printed the old command
+in the `match.semantic.not_installed` value in every language. That value now
+names the release URL and the local-wheel install command in a language-neutral
+form — translating the new sentence into 38 languages by machine would not be
+trustworthy, so the command itself is inserted verbatim and the surrounding
+localized sentence is left intact. Locale key names are unchanged by the
+standing downstream rule.
+
+Sites rewritten (old form → `install_advice(...)` for the named extra):
+
+- `backend/app/cli.py`: force-reinstall repair hint; "For production use";
+  dynamic `[extra]` install and force-reinstall hints; `--no-cache-dir`
+  reinstall; `[cv]` install and force-reinstall; the startup force-reinstall
+  hint.
+- `backend/app/main.py`: embedded vector backend `[vector]` hint.
+- `backend/app/core/embedded_pg.py`: package reinstall hint.
+- `backend/app/core/embedding_installer.py` (2 sites): `[semantic]` hints.
+- `backend/app/core/storage.py`: `[s3]` hint.
+- `backend/app/modules/admin/router.py` (2 sites): `[vector]` install/reinstall.
+- `backend/app/modules/costs/vector_adapter.py`: `[vector]` hint.
+- `backend/app/modules/costs/router.py` (3 sites): `[semantic]` hints; the
+  demo-mode refusal now names `RELEASES_URL` with no pip command, so a frozen
+  reader is never handed one.
+- `backend/app/modules/costs/qdrant_adapter.py` (3 sites): `[semantic-clients]`
+  and `[semantic]` hints.
+- `backend/app/modules/costs/parquet_lookup.py`: `[semantic]` hint.
+- `backend/app/modules/match_elements/qdrant_supervisor.py`:
+  `[semantic-clients]` hint.
+- `backend/app/modules/pointcloud/service.py`: `[pointcloud]` hint.
+- `backend/app/modules/geo_hub/coord_transforms.py`: `[geo]` hint.
+- `backend/app/modules/takeoff/service.py` (2 sites): generic "Reinstall
+  openconstructionerp" → release-wheel reinstall.
+- `backend/app/scripts/reindex_cwicr_vectors.py` (4 sites): `[semantic]`,
+  `[semantic-clients]` and `[vector]` operator instructions.
+
+Third-party install hints (`pip install trimesh`, `sentence-transformers`,
+`pdfplumber`, `openpyxl`, `python-pkcs11`, …) are unchanged: they do not name
+the package and are not a PyPI destination for it. Comments and docstrings that
+mention the old command are history, not instructions, and are unchanged by
+instruction. Package metadata (pyproject extras) is the package's identity, not
+a destination, and is unchanged.
+
+Tests updated to assert the new wording; the operator-hint census learned that
+a command assembled by `install_advice()` is no longer a literal string and
+gains a direct check that every helper call site is routed through
+`repair_hint`. A new AST test fails if any non-docstring string literal under
+`backend/app` contains both "pip install" and the package name.
+
+## Divergences — India language rollout (phase 1: offered set)
+
+Vastukar is a product for India, so the interface is offered only in English
+and the Indian languages whose bundles are complete. Phase 1 does not delete
+or edit any locale file: all 45 bundles stay in the tree, stay imported by the
+fallback aggregator, and stay covered by every locale parity test, so an
+upstream sync lands the same way it always did and a hidden bundle does not
+rot while it waits. Visibility is decided by one exported allowlist,
+`ENABLED_LOCALES` in `frontend/src/app/i18n.ts`, which filters the full
+registry (`ALL_LANGUAGES`) into `SUPPORTED_LANGUAGES` — the list every
+consumer already read, so the picker, the login/register/about statistics
+(previously "44 languages", computed from the registry length), the settings
+and profile language options, the project-language form, the document-export
+menus, pack-locale normalisation and account-language sync all narrow to
+English (en), Hindi (hi), Bengali (bn) and Urdu (ur) at once. en-GB and en-US
+map to plain `en` (the day-first date rule is deliberately inert while the
+British entry is not offered — restoring it needs the allowlist entry or a
+date-order decoupling from the picker). A saved preference in a hidden
+language falls back to English through the validation that already existed in
+`resolveInitialLanguage` and `accountLanguageToApply`; the runtime loader
+refuses hidden codes even on direct request. Hard-coded "44 languages" claims
+were replaced with the enabled set in `frontend/index.html` (meta, og, twitter
+descriptions), `README.md` and `docs/architecture/OVERVIEW.md`. Tests that
+hard-coded the old visible set were re-pointed at the allowlist with their
+protective intent kept and the reason recorded in place:
+`scripts/check_validation_message_locale_coverage.py` now parses
+`ENABLED_LOCALES` for its report, and the vitest suites listed below pin the
+new mapping (pack locales and English regions resolving to `en`, hidden
+languages falling back to English at first run and at boot, the refused
+runtime load, the single right-to-left language, the narrowed document
+menus).
+
+Files changed in this step:
+
+- DEVELOPING.md
+- docs/india-rollout/screenshots/phase1-language-picker.png
+- docs/india-rollout/screenshots/phase1-login-4-languages.png
+- docs/india-rollout/screenshots/phase1-login-hindi.png
+- README.md
+- docs/architecture/OVERVIEW.md
+- frontend/index.html
+- frontend/src/app/i18n.ts
+- frontend/src/app/i18n-fallbacks.ts
+- frontend/src/app/__tests__/documentDirectionFollowsTheLanguage.test.ts
+- frontend/src/app/__tests__/enUSFallsBackToEnglish.test.ts
+- frontend/src/app/__tests__/everyOfferedLanguageIsInTheFallbackAggregator.test.ts
+- frontend/src/app/__tests__/firstRunLanguageKeepsTheRegion.test.ts
+- frontend/src/app/__tests__/i18nStartupLocaleGate.test.tsx
+- frontend/src/app/__tests__/normalizePackLocale.test.ts
+- frontend/src/app/__tests__/regionalVariantLoadsItsBaseLanguage.test.ts
+- frontend/src/features/cases/homeMarket.test.ts
+- frontend/src/features/projects/projectLanguages.test.ts
+- frontend/src/features/videos/academyCatalog.test.ts
+- frontend/src/shared/hooks/partnerPackVocabulary.test.ts
+- frontend/src/shared/hooks/partnerPackVocabulary.ts
+- frontend/src/shared/lib/dateFnsLocale.test.ts
+- frontend/src/shared/lib/documentExport.test.ts
+- frontend/src/shared/lib/documentExport.ts
+- frontend/src/shared/lib/languageOrder.test.ts
+- frontend/src/shared/lib/parseDecimal.roundtrip.test.ts
+- frontend/src/shared/lib/weekStart.test.ts
+- scripts/check_validation_message_locale_coverage.py
+
+## Divergences — India language rollout (phase 2: seven new Indian-language bundles)
+
+Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi join the
+offered set. Each bundle (`frontend/src/app/locales/<code>.ts`) was built with
+the repository's own `scripts/i18n_new_locale.py` pipeline — the target key set
+is the union corpus minus the plural categories each language does not have,
+which is 66,830 keys per language (58,013 sourced from en.ts, 8,692 from case
+playbooks, 3 from inline `<Trans>`/`defaultValue` English at the call site, and
+122 keys with no English anywhere in the tree pivot-translated from fully
+translated sibling locales; 1 en.ts key is blank in English on purpose and ships
+blank). Values
+were machine translated in scripted batches with
+`scripts/translate_locale_gtx.py` against Google's public `translate_a`
+endpoints (`translate_a/t` bulk, `translate_a/single` per-string retry, no API
+key): interpolation placeholders ({{name}}), i18next <Trans> tags, URLs, the
+brand name Vastukar, keyboard shortcuts and the technical tokens BOQ/BIM/ERP
+are sentinel-protected and verified to survive verbatim; a string whose reply
+fails validation or reads identical to English stays English and is counted
+(1.4–2.2% per language, threshold 10%). `scripts/pivot_locale_gtx.py` covers
+the no-English tail; `scripts/review_first_list.py` emits the 200
+highest-visibility keys per language for native-speaker review before the
+language is called final (`docs/india-rollout/review-first/<code>.md`). The
+bundles pass every locale gate: `i18n_new_locale.py verify` (shape, no
+duplicates, CRLF), `check_locale_english_placeholder` (highest of the seven is
+2.23%), mojibake, mixed-script, escapes, lost-escape, umlaut-folding and the
+stripped/lost-diacritics baselines, plus the placeholder-parity and
+bill-vocabulary vitest suites over all 50 aggregated locales.
+
+Files changed in this step:
+
+- DOWNSTREAM.md
+- DEVELOPING.md
+- README.md
+- docs/architecture/OVERVIEW.md
+- frontend/index.html
+- frontend/src/app/i18n.ts
+- frontend/src/app/i18n-fallbacks.ts
+- frontend/src/app/locales/ta.ts
+- frontend/src/app/locales/te.ts
+- frontend/src/app/locales/mr.ts
+- frontend/src/app/locales/gu.ts
+- frontend/src/app/locales/kn.ts
+- frontend/src/app/locales/ml.ts
+- frontend/src/app/locales/pa.ts
+- frontend/src/app/__tests__/documentDirectionFollowsTheLanguage.test.ts
+- frontend/src/app/__tests__/everyOfferedLanguageIsInTheFallbackAggregator.test.ts
+- frontend/src/app/__tests__/localesNameTheBillOneWayInTheirOwnFile.test.ts
+- frontend/src/features/projects/projectLanguages.test.ts
+- frontend/src/shared/lib/dateFnsLocale.test.ts
+- frontend/src/shared/lib/dateFnsLocale.ts
+- frontend/src/shared/lib/weekStart.test.ts
+- scripts/translate_locale_gtx.py
+- scripts/pivot_locale_gtx.py
+- scripts/review_first_list.py
+- docs/india-rollout/review-first/ta.md
+- docs/india-rollout/review-first/te.md
+- docs/india-rollout/review-first/mr.md
+- docs/india-rollout/review-first/gu.md
+- docs/india-rollout/review-first/kn.md
+- docs/india-rollout/review-first/ml.md
+- docs/india-rollout/review-first/pa.md
+
+
+## Post-launch UI and market defaults (cleanup/login-and-market-defaults)
+
+Downstream-owned cleanup on branch `cleanup/login-and-market-defaults` from
+`main` c334a7c0. One PR, not merged. The live deployment clone was untouched.
+
+Item 1 — removed both rendered "Open Source" chips from `LoginPage.tsx`
+(desktop eyebrow + mobile banner), deleted `login.open_source_badge` and the
+three `login.hero_h_*` split-key tagline lines (replaced by one
+`login.hero_tagline` key), and removed the now-unused `Github`, `Users` and
+`ArrowUpRight` imports. `/login-next` had neither surface.
+
+Item 2 — removed the GitHub + Community two-card row from `LoginPage.tsx`
+(`https://github.com/Taha-Aalam/Vastukar` and `https://t.me/vastukar`) and
+deleted `login.github`, `login.github_sub`, `login.community`,
+`login.community_sub` from every bundle. The adjacent mobile footer that
+carried another GitHub/vastukar.com link was removed with it; `ClassicAuthFooter`
+and the AGPL source link were kept.
+
+Item 3 — removed the Community feature surfaces: the About "Join the
+community" card, the dead `#community` handler, the network-strip Telegram
+tile and anchor; the Modules "Build Your Own Module" community section; the
+backend CLI `COMMUNITY_URL` and help line; and all 24 Community feature keys
+from every bundle plus the `community_type_integration_desc` brand-allowlist
+entry. There is no backend Community module, router, model, migration or
+permission. Shared module-category `"community"` machinery, DDC Community
+converter branding, community wheel/pack distribution, domain vocabulary,
+acknowledgments and the `Sidebar.footer.test.tsx` absence guard were kept and
+are reported as entanglement. The architecture manifest was REGENERATED with
+`python scripts/generate_architecture_manifest.py`, never hand-edited.
+
+Item 4 — GitHub pointers were inventoried only. "Report a Bug" was not
+touched. Login/register pointers were removed by Items 2 and 5; every other
+pointer is listed in the PR report for the owner's decision.
+
+Item 5 — removed 515 DISPLAY `vastukar.com` occurrences (locale bundles,
+index.html metadata, About/register/auth/dashboard/help/modules/file-manager
+links, served privacy/terms HTML, desktop help-dialog URL fragments and
+exported document metadata). Held 44 FUNCTIONAL occurrences (demo login
+emails, support mailtos, CORS, SMTP From, newsletter postMessage, IATE
+allowlists, OpenRouter referer, basemap UA, manifest signing, email logo,
+bug-report destinations) and 4 LEGAL/ATTRIBUTION occurrences, each listed in
+the PR report with what breaks. Removed licensing UI surfaces (About license
+card, ThirdPartyLicenses panel, Settings License & Plan card, buyer-portal
+AGPL link, license-request CTA) and their locale keys; LICENSE/NOTICE/
+AUTHORS/COPYRIGHT and in-source licence headers were not touched. OpenAPI
+contact URL, startup docs log and demo read-only download text were also
+removed; AGPL source endpoint and contact email remain.
+
+Item 6 — replaced the `#1 AI-powered ...` tagline variants with exactly
+"The first construction ERP designed from the ground up for the agentic era: a construction ERP for human teams and their AI agents."
+in `about.tagline`, `dashboard.open_source_badge`, the new `login.hero_tagline`,
+all inline defaults, `index.html` meta/twitter descriptions, and all 50
+bundles. The ten Indian languages were translated in the bundles' existing
+style; the `about.tagline` leak-baseline entry was removed because no locale
+is identical to English now.
+
+Item 7 — dashboard "Cases for your market" now leads with India (code default
+was already India; the observed US was browser-region detection, not a stored
+preference). The card no longer claims detected markets are "yours"; chip
+picks still work. Currency default changed from EUR to INR for new/unset
+users; saved USD/other values are preserved by the existing merge and by
+ignoring empty server `currency_code`. Blank-currency fallbacks in BOQ and
+punch-list now follow the account preference. A visible INR/USD quick switch
+in Regional Settings writes through the existing `currency_code` path.
+`Intl.NumberFormat`/`formatCurrency` already produce ₹ with Indian grouping
+under `en-IN`; no stored amount was converted or re-denominated.
+
+Files changed in this step (all downstream-owned):
+
+Locale bundles (51; keys removed/added/translated across all 50 base bundles
+plus the en-US overlay):
+- frontend/src/app/locales/ar.ts
+- frontend/src/app/locales/bg.ts
+- frontend/src/app/locales/bn.ts
+- frontend/src/app/locales/cs.ts
+- frontend/src/app/locales/da.ts
+- frontend/src/app/locales/de.ts
+- frontend/src/app/locales/el.ts
+- frontend/src/app/locales/en-US.ts
+- frontend/src/app/locales/en.ts
+- frontend/src/app/locales/es-CL.ts
+- frontend/src/app/locales/es-CO.ts
+- frontend/src/app/locales/es-MX.ts
+- frontend/src/app/locales/es.ts
+- frontend/src/app/locales/et.ts
+- frontend/src/app/locales/fa.ts
+- frontend/src/app/locales/fi.ts
+- frontend/src/app/locales/fil.ts
+- frontend/src/app/locales/fr.ts
+- frontend/src/app/locales/gu.ts
+- frontend/src/app/locales/he.ts
+- frontend/src/app/locales/hi.ts
+- frontend/src/app/locales/hr.ts
+- frontend/src/app/locales/hu.ts
+- frontend/src/app/locales/id.ts
+- frontend/src/app/locales/it.ts
+- frontend/src/app/locales/ja.ts
+- frontend/src/app/locales/kk.ts
+- frontend/src/app/locales/kn.ts
+- frontend/src/app/locales/ko.ts
+- frontend/src/app/locales/ky.ts
+- frontend/src/app/locales/ml.ts
+- frontend/src/app/locales/mn.ts
+- frontend/src/app/locales/mr.ts
+- frontend/src/app/locales/nl.ts
+- frontend/src/app/locales/no.ts
+- frontend/src/app/locales/pa.ts
+- frontend/src/app/locales/pl.ts
+- frontend/src/app/locales/pt-BR.ts
+- frontend/src/app/locales/pt.ts
+- frontend/src/app/locales/ro.ts
+- frontend/src/app/locales/ru.ts
+- frontend/src/app/locales/sv.ts
+- frontend/src/app/locales/ta.ts
+- frontend/src/app/locales/te.ts
+- frontend/src/app/locales/th.ts
+- frontend/src/app/locales/tr.ts
+- frontend/src/app/locales/uk.ts
+- frontend/src/app/locales/ur.ts
+- frontend/src/app/locales/uz.ts
+- frontend/src/app/locales/vi.ts
+- frontend/src/app/locales/zh.ts
+
+Other files:
+- backend/app/cli.py
+- backend/app/core/demo_read_only.py
+- backend/app/core/pdf_branding.py
+- backend/app/main.py
+- backend/app/modules/bim_hub/exporters/boq_xlsx.py
+- backend/app/modules/bim_hub/exporters/cobie.py
+- backend/app/modules/bim_requirements/exporters/excel_exporter.py
+- backend/app/modules/bim_requirements/exporters/ids_exporter.py
+- backend/app/modules/boq/router.py
+- backend/app/modules/design_options/exporters.py
+- backend/app/modules/methodology/service.py
+- backend/app/modules/tendering/pdf_documents.py
+- backend/app/modules/validation/sarif_exporter.py
+- desktop/src-tauri/src/main.rs
+- frontend/index.html
+- frontend/public/favicon.svg
+- frontend/public/privacy-policy.html
+- frontend/public/terms.html
+- frontend/src/app/layout/Header.tsx
+- frontend/src/app/layout/SubscribeButton.tsx
+- frontend/src/features/about/AboutPage.tsx
+- frontend/src/features/about/ThirdPartyLicenses.tsx
+- frontend/src/features/architecture/architecture_manifest.json
+- frontend/src/features/auth/ClassicAuth.tsx
+- frontend/src/features/auth/LoginPage.tsx
+- frontend/src/features/auth/LoginPageNext.tsx
+- frontend/src/features/auth/RegisterPage.tsx
+- frontend/src/features/boq/BOQModals.tsx
+- frontend/src/features/boq/grid/cellRenderers.tsx
+- frontend/src/features/buyer-portal/BuyerPortalPage.tsx
+- frontend/src/features/cases/FeaturedArticle.tsx
+- frontend/src/features/cases/casesCardNavigation.test.tsx
+- frontend/src/features/dashboard/DashboardMarketCasesCard.tsx
+- frontend/src/features/dashboard/DashboardPage.tsx
+- frontend/src/features/dashboard/__tests__/DashboardMarketCasesCard.test.tsx
+- frontend/src/features/file-manager/SharePage.tsx
+- frontend/src/features/help/DemoQuickStart.test.tsx
+- frontend/src/features/help/DemoQuickStart.tsx
+- frontend/src/features/modules/ModulesPage.tsx
+- frontend/src/features/modules/PartnerPackApplyDialog.tsx
+- frontend/src/features/modules/__tests__/PartnerPackApplyDialog.test.tsx
+- frontend/src/features/onboarding/marketCurrency.ts
+- frontend/src/features/punchlist/PunchListPage.tsx
+- frontend/src/features/settings/RegionalSettings.test.tsx
+- frontend/src/features/settings/RegionalSettings.tsx
+- frontend/src/features/settings/SettingsTeamPanel.tsx
+- frontend/src/pwa/__tests__/staticAssetRoute.test.ts
+- frontend/src/shared/ui/DemoBanner.tsx
+- frontend/src/shared/ui/DemoReadOnlyDialog.test.tsx
+- frontend/src/shared/ui/DemoReadOnlyDialog.tsx
+- frontend/src/shared/ui/HeaderNewsButton.tsx
+- frontend/src/shared/ui/RecoveryCard.test.tsx
+- frontend/src/shared/ui/RecoveryCard.tsx
+- frontend/src/stores/usePreferencesStore.test.ts
+- frontend/src/stores/usePreferencesStore.ts
+- frontend/src/tests/__snapshots__/visual-regression.test.tsx.snap
+- scripts/brand_token_allowlist.txt
+- scripts/i18n_leak_allowlist.json
+- scripts/i18n_leak_baseline.json

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation, useMatch } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { openAiPanel } from '@/shared/lib/actions/askAi';
-import { Search, ChevronDown, ChevronRight, LogOut, User, Settings, Menu, MessageSquarePlus, FolderOpen, CheckCircle2, XCircle, Bug, BookOpen, Loader2, Upload, HelpCircle, GraduationCap, Mail, ExternalLink, Github, Sun, Moon, Monitor, Globe, Sparkles, Clock } from 'lucide-react';
+import { Search, ChevronDown, ChevronRight, LogOut, User, Settings, Menu, MessageSquarePlus, FolderOpen, CheckCircle2, XCircle, Bug, Loader2, Upload, HelpCircle, GraduationCap, Mail, ExternalLink, Github, Sun, Moon, Monitor, Globe, Sparkles, Clock } from 'lucide-react';
 import clsx from 'clsx';
 import { SUPPORTED_LANGUAGES, getLanguageByCode, changeLanguage } from '../i18n';
 import { sortLanguagesByName } from '@/shared/lib/languageOrder';
@@ -36,7 +36,6 @@ import { APP_VERSION, APP_BUILD_FINGERPRINT } from '@/shared/lib/version';
 import { useToastStore } from '@/stores/useToastStore';
 import { useI18nReady } from '@/shared/lib/useI18nReady';
 import { isTauri, openAppInBrowser, openLink } from '@/shared/lib/desktop';
-import { SupportUsButton } from './SupportUsButton';
 import { SubscribeButton } from './SubscribeButton';
 import { ProjectJourneyButton } from './ProjectJourney';
 import { PresenceAvatarStack } from '@/features/global_presence';
@@ -610,10 +609,9 @@ export function Header({ title, onMenuClick }: HeaderProps) {
         <div className="hidden sm:block h-4 w-px bg-border-light/70" aria-hidden />
 
         {/* ── Zone 3 (Notifications + Subscribe + Bug + Help) ──────
-            Order: NotificationBell · What's new · SupportUs · Subscribe · BugReport · Help.
-            The "ask the user for something" CTAs (Support / Subscribe) stay
-            adjacent; Bug + Help sit on the right edge so a user filing a
-            report doesn't have to scan past the marketing CTAs. */}
+            Order: NotificationBell · What's new · Subscribe · BugReport · Help.
+            Bug + Help sit on the right edge so a user filing a report
+            doesn't have to scan past the marketing CTAs. */}
         {/* Only while the Learn card is hidden from the menu: its way back,
             at every width. */}
         <LearnTopBarButton />
@@ -630,7 +628,6 @@ export function Header({ title, onMenuClick }: HeaderProps) {
             had no room for these three next to the project picker, and the
             right cluster ran off screen. */}
         <div className="hidden 2xl:block"><ModuleBuilderButton /></div>
-        <div className="hidden 2xl:block"><SupportUsButton /></div>
         <div className="hidden 2xl:block"><SubscribeButton /></div>
         <BugReportMenu />
         <HelpMenu />
@@ -895,7 +892,7 @@ export function BugReportMenu() {
       icon: MessageSquarePlus,
       iconColor: 'text-emerald-500',
       title: t('bug.channel_form', { defaultValue: 'Web feedback form' }),
-      desc: t('bug.channel_form_desc', { defaultValue: 'Richer fields and screenshots on vastukar.com.' }),
+      desc: t('bug.channel_form_desc', { defaultValue: 'Richer fields and screenshots.' }),
       onClick: handleFeedbackForm,
       requiresDescription: false,
     },
@@ -1176,20 +1173,6 @@ function HelpMenu() {
           </button>
           <div className="my-1 border-t border-border-light" role="separator" />
 
-          {/* External resources. Documentation points at the official docs
-              site so users land on the maintained guides, not the raw repo. */}
-          <a
-            role="menuitem"
-            href="https://vastukar.com/docs"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-            className="flex w-full items-center gap-2.5 px-3 py-2 text-sm text-content-primary hover:bg-surface-secondary transition-colors"
-          >
-            <BookOpen size={14} className="text-content-tertiary shrink-0" />
-            <span className="flex-1">{t('nav.docs', { defaultValue: 'Documentation' })}</span>
-            <ExternalLink size={11} className="text-content-quaternary shrink-0" />
-          </a>
           <a
             role="menuitem"
             href="https://github.com/Taha-Aalam/Vastukar"
@@ -1350,6 +1333,21 @@ function LanguageSwitcher({
 const GITHUB_REPO = 'Taha-Aalam/Vastukar';
 /** Hard ceiling for the GitHub issue body inside a URL. ~8KB is safe across browsers. */
 const MAX_BODY_BYTES = 7800;
+
+/**
+ * Drop the address tail from a URL before it enters a public report.
+ *
+ * A route's query string and fragment are per-session addressing detail, not
+ * diagnostics: share/portal links carry `?token=…` and `?id=…`, and a fragment
+ * can name a private record. The error logger already strips these from the
+ * URL it captures, but the bug menu builds its own Page and Error page lines,
+ * so the rule has to be applied here too rather than assumed from upstream.
+ * The path itself is kept — it is what tells triage which screen to look at.
+ */
+function stripAddressTail(url: string): string {
+  const cut = url.search(/[?#]/);
+  return cut === -1 ? url : url.slice(0, cut);
+}
 
 /**
  * Route prefix → human component name, longest-prefix-wins.
@@ -1548,7 +1546,7 @@ function buildBugReportUrl(description: string): {
     '### Environment',
     `- App version: ${APP_VERSION}`,
     `- Component: ${component}`,
-    `- Page: ${window.location.pathname}${window.location.search}`,
+    `- Page: ${stripAddressTail(window.location.pathname + window.location.search + window.location.hash)}`,
     `- UI locale: ${uiLocale}`,
     `- User agent: ${navigator.userAgent}`,
     `- Build: ${APP_BUILD_FINGERPRINT}`,
@@ -1557,7 +1555,7 @@ function buildBugReportUrl(description: string): {
     // is filing from. Component/Page above name the current route and drive
     // the title, so when the two disagree triage needs to see it rather than
     // assume the stack belongs to the named surface (#391).
-    last ? `- Error page: ${last.url}` : '',
+    last ? `- Error page: ${stripAddressTail(last.url)}` : '',
     '',
     '### Last error captured',
     errorBlock,

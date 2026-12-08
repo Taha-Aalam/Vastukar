@@ -1420,9 +1420,12 @@ def _surface_parquet_failure(
     )
 
     # The error string stamped onto the model row stays short - the full
-    # traceback is in the log event. The UI only needs enough to render
-    # "ParquetWriteError: disk full" without exposing the whole stack.
-    short_error = f"{exc_type}: Parquet write failed, see the server log"
+    # traceback is in the log event. The UI still needs the exception's own
+    # message ("disk full") to render a useful error; only the traceback is
+    # withheld. Bound the message so a pathological exception cannot bloat the
+    # model's metadata JSON.
+    bounded_msg = exc_msg if len(exc_msg) <= 200 else exc_msg[:200] + "...[truncated]"
+    short_error = f"{exc_type}: Parquet write failed ({bounded_msg}), see the server log"
     return "failed", short_error
 
 
