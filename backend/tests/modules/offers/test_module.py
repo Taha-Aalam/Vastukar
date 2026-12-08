@@ -31,7 +31,9 @@ def test_migration_chain_has_one_head() -> None:
                     down = ast.literal_eval(node.value)
         revs[rev] = down
     parents = {d for v in revs.values() for d in ([v] if isinstance(v, str) else (v or []))}
-    assert [r for r in revs if r not in parents] == ["voff01_customer_offers"]
+    # vsm01_sensor_manual_readings is the current sole head: it revises
+    # vsl01_sensor_bim_links and no migration revises it.
+    assert [r for r in revs if r not in parents] == ["vsm01_sensor_manual_readings"]
 
 
 def test_accepting_needs_only_the_write_permission() -> None:
