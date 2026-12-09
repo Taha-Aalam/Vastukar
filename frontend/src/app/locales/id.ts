@@ -63535,6 +63535,8 @@ const resource = {
     "offers.contract_needs_permission": "Anda dapat menerima penawaran, tetapi membuat kontrak memerlukan izin kontrak.",
     "offers.widget.title": "Penawaran",
     "offers.export_internal_pdf": "Estimasi internal (PDF)",
+    "header.background_jobs": "Pekerjaan Latar Belakang",
+    "theme.language": "Bahasa",
   }
 } as { translation: Record<string, string> };
 

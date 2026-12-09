@@ -189,6 +189,12 @@ async def test_observation_upsert_replaces_and_stamps(http_client, tenant_a, sur
 @pytest.mark.asyncio
 async def test_progress_interpolates_and_classifies(http_client, tenant_a, survey) -> None:
     # Survey is dated 2026-03-11.
+    h = tenant_a["headers"]
+    # tenant_a is module-scoped: another test in this file can already have
+    # seeded an activity into this project. progress.total counts every
+    # activity of every schedule on the project (survey_service.progress), so
+    # assert the four rows this test adds, not an empty-project total.
+    already_seeded = (await http_client.get(f"{BASE}/{survey['id']}/progress", headers=h)).json()["total"]
     acts = await _seed_schedule(
         tenant_a["project_id"],
         [
@@ -198,7 +204,6 @@ async def test_progress_interpolates_and_classifies(http_client, tenant_a, surve
             ("OPEN", "No observation", "2026-03-01", "2026-03-21"),
         ],
     )
-    h = tenant_a["headers"]
     for code, pct in (("INSIDE", "70"), ("LATER", "0"), ("DONE", "60")):
         res = await http_client.put(
             f"{BASE}/{survey['id']}/observations/{acts[code]}", json={"observed_pct": pct}, headers=h
@@ -207,7 +212,7 @@ async def test_progress_interpolates_and_classifies(http_client, tenant_a, surve
 
     rows = {r["code"]: r for r in (await http_client.get(f"{BASE}/{survey['id']}/progress", headers=h)).json()["items"]}
     cut = (await http_client.get(f"{BASE}/{survey['id']}/progress?limit=1", headers=h)).json()
-    assert len(cut["items"]) == 1 and cut["total"] == 4
+    assert len(cut["items"]) == 1 and cut["total"] == already_seeded + 4
     assert rows["INSIDE"]["planned_pct_on_date"] == 50.0 and rows["INSIDE"]["variance_pct"] == 20.0
     assert rows["INSIDE"]["status"] == "ahead"
     assert rows["LATER"]["planned_pct_on_date"] == 0.0 and rows["LATER"]["status"] == "on_track"
