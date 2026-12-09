@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import {
-  Eye, EyeOff, Mail, Lock, Globe, Github, ChevronDown, X, Pencil,
+  Eye, EyeOff, Mail, Lock, Globe, ChevronDown, X, Pencil,
   ShieldCheck, Zap, Brain, Info,
   FileSpreadsheet, CalendarClock, TrendingUp, Boxes, Database,
   BarChart3, Upload, FileCheck,
@@ -462,8 +462,6 @@ export function LoginPage() {
         {/* Calm tinted surface; the product data below carries the colour. */}
         <div className="absolute inset-0 -z-10 bg-oe-blue/[0.03] dark:bg-oe-blue/[0.06]" aria-hidden />
 
-        <p className="mb-4 text-xs text-content-secondary">Open source · AGPL-3.0</p>
-
         {/* Marketing headline - kept as h2 because the form panel below has the
             authoritative h1 (visually hidden, always present in DOM). */}
         <h2 className="text-3xl font-medium text-content-primary leading-tight animate-stagger-in" style={{ animationDelay: '60ms' }}>
@@ -588,15 +586,6 @@ export function LoginPage() {
           })}
         </div>
 
-        {/* Footer */}
-        <div className="mt-4 space-y-1 animate-stagger-in" style={{ animationDelay: '380ms' }}>
-          <div className="flex items-center gap-2 text-xs text-content-tertiary">
-            <Github size={16} strokeWidth={1.5} aria-hidden />
-            <a href="/api/source" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-content-secondary">AGPL-3.0</a>
-            <span className="opacity-30">&middot;</span>
-            <a href="https://vastukar.com" target="_blank" rel="noopener noreferrer" className="hover:text-content-tertiary transition-colors">vastukar.com</a>
-          </div>
-        </div>
       </div>
 
       {/* Center column removed - tags moved to left panel footer */}
