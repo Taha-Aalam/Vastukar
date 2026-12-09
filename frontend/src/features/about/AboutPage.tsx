@@ -10,8 +10,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import {
   BookOpen, Users, Award,
   Briefcase, Globe,
-  Linkedin, Youtube, Star, Coffee, Rocket, ArrowRight, Handshake,
-  Github, Heart, HandCoins, ChevronDown, Sparkles,
+  BriefcaseBusiness, Play, Star, Coffee, Rocket, ArrowRight, Handshake,
+  Code2, Heart, HandCoins, ChevronDown, Sparkles,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { Card, Button, Badge, Breadcrumb, DismissibleInfo, IntroRichText } from '@/shared/ui';
@@ -389,7 +389,7 @@ export function AboutPage() {
                       title={t('about.team_linkedin', { defaultValue: 'Vastukar on LinkedIn' })}
                       aria-label={t('about.team_linkedin', { defaultValue: 'Vastukar on LinkedIn' })}
                     >
-                      <Linkedin size={15} />
+                      <BriefcaseBusiness size={15} />
                     </a>
                   </h3>
                   <p className="text-xs text-oe-blue font-medium mt-0.5">
@@ -468,7 +468,7 @@ export function AboutPage() {
                     rel="noopener noreferrer"
                     className="group flex items-start gap-3 rounded-lg border border-border-light bg-surface-secondary/40 px-3.5 py-3.5 hover:border-oe-blue/40 hover:bg-oe-blue/[0.04] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oe-blue focus-visible:ring-offset-1"
                   >
-                    <Github size={14} className="mt-0.5 shrink-0 text-content-tertiary group-hover:text-content-primary transition-colors" />
+                    <Code2 size={14} className="mt-0.5 shrink-0 text-content-tertiary group-hover:text-content-primary transition-colors" />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold text-content-primary leading-tight group-hover:text-oe-blue transition-colors">
                         {item.label}
@@ -492,9 +492,9 @@ export function AboutPage() {
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 {[
-                  { href: 'https://github.com/Taha-Aalam', icon: Github, label: 'GitHub' },
-                  { href: 'https://www.linkedin.com/company/vastukar/', icon: Linkedin, label: 'LinkedIn' },
-                  { href: 'https://www.youtube.com/@vastukar', icon: Youtube, label: 'YouTube' },
+                  { href: 'https://github.com/Taha-Aalam', icon: Code2, label: 'GitHub' },
+                  { href: 'https://www.linkedin.com/company/vastukar/', icon: BriefcaseBusiness, label: 'LinkedIn' },
+                  { href: 'https://www.youtube.com/@vastukar', icon: Play, label: 'YouTube' },
                 ].map(({ href, icon: Icon, label }) => (
                   <a
                     key={href}
@@ -1019,7 +1019,7 @@ export function AboutPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
               >
-                <Github size={12} />
+                <Code2 size={12} />
                 {t('about.thanks_be_first_github', { defaultValue: 'Sponsor on GitHub' })}
               </a>
               <span aria-hidden className="text-content-quaternary">&middot;</span>
