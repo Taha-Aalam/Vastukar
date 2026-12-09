@@ -465,7 +465,7 @@ export function LoginPage() {
         {/* Marketing headline - kept as h2 because the form panel below has the
             authoritative h1 (visually hidden, always present in DOM). */}
         <h2 className="text-3xl font-medium text-content-primary leading-tight animate-stagger-in" style={{ animationDelay: '60ms' }}>
-          {t('login.hero_tagline', { defaultValue: 'The first construction ERP designed from the ground up for the agentic era: a construction ERP for human teams and their AI agents.' })}
+          {t('login.hero_tagline', { defaultValue: 'Designed from the ground up for the agentic era: a construction ERP for human teams and their AI agents.' })}
         </h2>
 
         {/* Subhead */}
