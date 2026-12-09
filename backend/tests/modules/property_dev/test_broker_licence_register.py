@@ -28,7 +28,7 @@ from app.core.validation.rules.broker_licence import (
     licence_held_on,
 )
 from app.modules.projects.models import Project
-from app.modules.property_dev.models import BrokerLicence, Development, SalesContract
+from app.modules.property_dev.models import Broker, BrokerLicence, Development, SalesContract
 from app.modules.users.models import User
 from tests._pg import transactional_session
 
@@ -115,8 +115,14 @@ def _ctx(session, dev, **extra) -> ValidationContext:
 async def test_demo_brokers_hold_valid_licences_so_the_rule_passes(seeded) -> None:
     session, dev = seeded
     licences = (await session.execute(select(BrokerLicence))).scalars().all()
+    # The demo uses the regional package's authority (REGA for SA) and the
+    # brokers' real-looking FAL numbers from _BROKERS in demo_real_estate.py,
+    # not the old DEMO- placeholders.
+    policy = broker_licence_policy("SA")
     assert len(licences) == 3
-    assert all(lic.authority_code == "REGA" and lic.licence_number.startswith("DEMO-") for lic in licences)
+    assert all(lic.authority_code == policy["authority_code"] for lic in licences)
+    brokers = (await session.execute(select(Broker))).scalars().all()
+    assert {lic.licence_number for lic in licences} == {broker.license_number for broker in brokers}
     results = await PropDevBrokerLicenceValidOnDealDate().validate(_ctx(session, dev))
     assert results and all(r.passed for r in results)
 

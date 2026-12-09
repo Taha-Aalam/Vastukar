@@ -343,12 +343,25 @@ async def test_dns_rebinding_to_loopback_is_blocked_at_send_time(maker, monkeypa
 
     monkeypatch.setattr(svc_mod, "_post", _post)
 
-    def fake_getaddrinfo(host, port, *a, **kw):
-        return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 0))]
-
-    monkeypatch.setattr(socket, "getaddrinfo", fake_getaddrinfo)
+    # Set up the user and the endpoint before spoofing DNS. The embedded PG
+    # cluster is reached through the same getaddrinfo when CI provides a
+    # PostgreSQL *hostname*; a global spoof would redirect that connection to
+    # 127.0.0.1:0 and fail before the send-time guard is even reached.
     uid = await _user(maker)
     hook_id = await _hook(maker, uid, url="https://rebind.example.com/hook")
+
+    real_getaddrinfo = socket.getaddrinfo
+
+    def fake_getaddrinfo(host, port, *a, **kw):
+        # Spoof only the webhook target: send_signed() re-resolves it right
+        # before _post (url_safety.resolve_and_validate_external_url), and the
+        # guard must refuse the loopback answer. Other hosts must keep using
+        # the real resolver so the test still exercises a working DB.
+        if host == "rebind.example.com":
+            return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 0))]
+        return real_getaddrinfo(host, port, *a, **kw)
+
+    monkeypatch.setattr(socket, "getaddrinfo", fake_getaddrinfo)
     async with maker() as s:
         d = await WebhookService(s).deliver_to(await s.get(WebhookEndpoint, hook_id), "a.b", {})
     assert d.status == "dead"

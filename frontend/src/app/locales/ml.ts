@@ -66645,6 +66645,8 @@ const resource = {
     "workforce.more_findings_other": "കൂടാതെ {{count}} കൂടുതൽ",
     "workforce.row_sub_one": "{{count}} ലഭ്യമാണ് · പീക്ക് ഷോർട്ട് {{short}}",
     "workforce.row_sub_other": "{{count}} ലഭ്യമാണ് · പീക്ക് ഷോർട്ട് {{short}}",
+    "header.background_jobs": "പശ്ചാത്തല ജോലികൾ",
+    "theme.language": "ഭാഷ",
   }
 } as { translation: Record<string, string> };
 
