@@ -63758,6 +63758,8 @@ const resource = {
     "offers.contract_needs_permission": "Maaari mong tanggapin ang alok, ngunit kailangan ng pahintulot sa mga kontrata para makagawa ng kontrata.",
     "offers.widget.title": "Mga alok",
     "offers.export_internal_pdf": "Panloob na estimate (PDF)",
+    "header.background_jobs": "Mga Background na Trabaho",
+    "theme.language": "Wika",
   }
 } as { translation: Record<string, string> };
 

@@ -64732,6 +64732,8 @@ const resource = {
     "offers.contract_needs_permission": "Taklifni qabul qilishingiz mumkin, lekin shartnoma yaratish uchun shartnomalar ruxsati kerak.",
     "offers.widget.title": "Takliflar",
     "offers.export_internal_pdf": "Ichki smeta (PDF)",
+    "header.background_jobs": "Fon vazifalari",
+    "theme.language": "Til",
   }
 } as { translation: Record<string, string> };
 

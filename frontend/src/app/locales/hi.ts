@@ -66708,6 +66708,8 @@ const resource = {
     "cases.submit_a_permit_package_to_the_authority.step.submit.in.requirements": "प्राधिकरण की आवश्यकताएँ",
     "cases.submit_a_permit_package_to_the_authority.step.submit.out.set": "दस्तावेज़ संग्रह",
     "connectors.just_imported_many": "{{count}} नए दस्तावेज़ आयात किए गए",
+    "header.background_jobs": "पृष्ठभूमि कार्य",
+    "theme.language": "भाषा",
   }
 } as { translation: Record<string, string> };
 
