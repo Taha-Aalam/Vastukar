@@ -27,9 +27,10 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from app.core.i18n import LOCALE_NAMES_EN
 from app.core.module_runtime_root import attach_runtime_root, runtime_modules_dir
 from app.core.permissions import permission_registry
-from app.modules.module_builder import generator, layout, links, refresh
+from app.modules.module_builder import generator, layout, links, refresh, suggest
 from app.modules.module_builder.schemas import Suggestion, SuggestionPatch
 from app.modules.module_builder.spec import (
     SCHEMA_VERSION,
@@ -144,22 +145,11 @@ LANGUAGE_INSTRUCTION = (
     "state label and reason in {language}. Keys, names, codes and the JSON itself stay as described."
 )
 
-# The languages the wizard ships, by the name the assistant is told.
-LANGUAGE_NAMES = {
-    "en": "English",
-    "de": "German",
-    "fr": "French",
-    "es": "Spanish",
-    "it": "Italian",
-    "pt": "Portuguese",
-    "nl": "Dutch",
-    "pl": "Polish",
-    "ru": "Russian",
-    "uk": "Ukrainian",
-    "tr": "Turkish",
-    "zh": "Chinese",
-    "ja": "Japanese",
-}
+# The languages the wizard ships, by the name the assistant is told. Both the
+# codes and their English names come from the core locale registry; the codes
+# are exactly the ones the suggestion catalogue can read. Keeping a second
+# literal here is how 13 names once covered 38 shipped languages.
+LANGUAGE_NAMES = {code: LOCALE_NAMES_EN[code] for code in suggest.LANGUAGES}
 
 # The assistant's reason is shown as written; past this it is cut.
 MAX_REASON = 200

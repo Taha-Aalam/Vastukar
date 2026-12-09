@@ -63760,6 +63760,8 @@ const resource = {
     "offers.contract_needs_permission": "Μπορείτε να εγκρίνετε την προσφορά, αλλά η δημιουργία σύμβασης απαιτεί το δικαίωμα συμβάσεων.",
     "offers.widget.title": "Προσφορές",
     "offers.export_internal_pdf": "Εσωτερικός προϋπολογισμός (PDF)",
+    "header.background_jobs": "Εργασίες παρασκηνίου",
+    "theme.language": "Γλώσσα",
   }
 } as { translation: Record<string, string> };
 

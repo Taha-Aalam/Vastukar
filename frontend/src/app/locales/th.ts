@@ -63536,6 +63536,8 @@ const resource = {
     "offers.contract_needs_permission": "คุณยอมรับใบเสนอราคาได้ แต่การสร้างสัญญาต้องมีสิทธิ์ด้านสัญญา",
     "offers.widget.title": "ใบเสนอราคา",
     "offers.export_internal_pdf": "ประมาณราคาภายใน (PDF)",
+    "header.background_jobs": "งานพื้นหลัง",
+    "theme.language": "ภาษา",
   }
 } as { translation: Record<string, string> };
 

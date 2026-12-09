@@ -67072,6 +67072,8 @@ const resource = {
     "offers.to_fix_many": "К исправлению: {{count}}",
     "offers.valid_days_few": "{{count}} дня",
     "offers.valid_days_many": "{{count}} дней",
+    "header.background_jobs": "Фоновые задания",
+    "theme.language": "Язык",
   }
 } as { translation: Record<string, string> };
 
