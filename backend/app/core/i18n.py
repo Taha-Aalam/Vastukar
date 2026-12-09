@@ -121,6 +121,50 @@ LOCALE_NAMES = {
     "el": "Ελληνικά",
 }
 
+# The same locales named in English, for prompts and reports that must name a
+# reader's language rather than write in it. Code list and names stay in this
+# one module: a consumer must never keep its own half-copy of either.
+LOCALE_NAMES_EN = {
+    "en": "English",
+    "de": "German",
+    "ru": "Russian",
+    "fr": "French",
+    "es": "Spanish",
+    "pt": "Portuguese",
+    "it": "Italian",
+    "nl": "Dutch",
+    "pl": "Polish",
+    "cs": "Czech",
+    "hu": "Hungarian",
+    "tr": "Turkish",
+    "ar": "Arabic",
+    "zh": "Chinese",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "hi": "Hindi",
+    "sv": "Swedish",
+    "no": "Norwegian",
+    "da": "Danish",
+    "fi": "Finnish",
+    "bg": "Bulgarian",
+    "hr": "Croatian",
+    "id": "Indonesian",
+    "ro": "Romanian",
+    "th": "Thai",
+    "vi": "Vietnamese",
+    "uk": "Ukrainian",
+    "uz": "Uzbek",
+    "et": "Estonian",
+    "ky": "Kyrgyz",
+    "bn": "Bengali",
+    "kk": "Kazakh",
+    "fil": "Filipino",
+    "ur": "Urdu",
+    "fa": "Persian",
+    "he": "Hebrew",
+    "el": "Greek",
+}
+
 LOCALES_DIR = Path(__file__).parent.parent.parent / "locales"
 
 
