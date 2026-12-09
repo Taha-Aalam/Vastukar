@@ -1530,12 +1530,24 @@ jobs:
       # habit the previous paragraph warned about survived the warning. Counted
       # two ways this time and they agree: fourteen entries end in .tsx and
       # fourteen import the React testing library, and it is the same fourteen,
-      # compared as sets rather than as counts. The whole-program type check
-      # and the build in the other workflow already need this ceiling and are
-      # skipped on macOS because a 9 GB heap does not fit that runner at all.
-      # Running the tests under the default heap would be betting the gate on
-      # jsdom staying below a limit nothing else in this repository stays below.
-      NODE_OPTIONS: --max-old-space-size=9216
+      # compared as sets rather than as counts.
+      #
+      # The build needs a heap larger than the 9 GB this job had: its aborted
+      # run in job 139965491298 still held 7.7 GB after a full Mark-Compact,
+      # and a controlled re-run with a 6144 MB ceiling held 6.1 GB and aborted
+      # too. ci.yml's Frontend CI on the SAME tree builds with 12288 MB and
+      # passes, so that is the ceiling used here as well (the ubuntu runners
+      # are the 16 GB ones described in ci.yml:491-500). The six PWA failures
+      # in the aborted job were downstream of the bundle the build never
+      # wrote, not separate defects.
+      #
+      # This job calls `npx vite build` directly, so NODE_OPTIONS is the only
+      # lever: frontend/package.json's hardcoded --max-old-space-size applies
+      # to `npm run build` instead. The locale-key-index plugin also stopped
+      # retaining all 50 catalogues while Rollup packs them (see
+      # frontend/vite.locale-key-index.ts), which cut its retained heap from
+      # 390 MiB to 15 MiB with byte-identical output.
+      NODE_OPTIONS: --max-old-space-size=12288
       # One list, read by both steps below. Splitting it would let the guard and
       # the run disagree about what is covered, which is the failure this guard
       # exists to prevent in the first place.
@@ -1821,13 +1833,19 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     env:
-      # The release the database is aged to. Deliberately the last patch of the
-      # PREVIOUS minor rather than the newest release: a user who upgrades has
-      # almost always skipped patches, and the newest release is frequently
-      # identical in schema to the working tree. Measured, at the time this job
-      # was written: v15.4.0..HEAD adds zero migration revisions and changes
-      # zero model files, so a pin at 15.4.0 would leave this job with nothing
-      # at all to heal. From 15.3.0 there are eight columns across six tables.
+      # The release the database is aged to. It must be a version that exists
+      # on PyPI: this pin was 15.3.0, which was never published there (the
+      # index jumps 14.8.1 -> 15.9.0, and pip fails this job in under a minute
+      # with "No matching distribution found"). 14.8.1 is the last real
+      # publication on the old side of the 15.4.0 boundary the rest of this
+      # comment describes, so it exercises exactly the cohort this lane was
+      # written for: a wheel with no alembic.ini, whose databases record no
+      # revision at all. Deliberately an old release rather than the newest:
+      # a user who upgrades has almost always skipped patches, and the newest
+      # release is frequently identical in schema to the working tree.
+      # Measured, at the time this job was written: v15.4.0..HEAD adds zero
+      # migration revisions and changes zero model files, so a pin at 15.4.0
+      # would leave this job with nothing at all to heal.
       #
       # Moving this pin BACKWARDS is always safe; it only widens what is
       # covered. Moving it FORWARDS has two failure modes, and both are loud
@@ -1848,9 +1866,8 @@ jobs:
       # and the pin is easy to read as a version choice rather than a scope
       # choice. There are three cohorts and this lane exercises exactly one.
       #   COVERED - arrives with NO revision recorded, because the wheel it came
-      #     from shipped no alembic.ini. The current code stamps it at head on
-      #     boot and alembic_head_matches reads true afterwards. That is the
-      #     15.3.0 cohort, and it is the whole of what this job proves.
+      #     from shipped no alembic.ini. That is the pre-15.4.0 cohort this
+      #     pin (14.8.1) belongs to, and it is the whole of what this job proves.
       #   NOT COVERED - arrives already stamped at an OLDER revision, which is
       #     every install from 15.4.0 onward. Nothing advances that stamp, so
       #     alembic_head_matches reads false in perpetuity, and the replay an
@@ -1871,7 +1888,7 @@ jobs:
       # dimension plus a per-cohort branch in check 4, not a new job. Not done
       # here: widening the DDL gate was the task, and changing what the
       # verifier asserts about a shipped behaviour is a separate decision.
-      OE_UPGRADE_FROM_VERSION: "15.3.0"
+      OE_UPGRADE_FROM_VERSION: "14.8.1"
       OE_UPGRADE_AGED_STATE: ${{ github.workspace }}/aged-database-state.json
       DATABASE_URL: postgresql+asyncpg://oe:oe@localhost:5432/openconstructionerp_upgrade
       DATABASE_SYNC_URL: postgresql+psycopg2://oe:oe@localhost:5432/openconstructionerp_upgrade

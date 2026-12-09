@@ -36,6 +36,7 @@ import app.modules.boq.models  # noqa: F401
 import app.modules.projects.models  # noqa: F401
 import app.modules.teams.models  # noqa: F401
 import app.modules.users.models  # noqa: F401
+from app.modules.boq.importers.xpwe import NATIVE_PROJECT_SIGNATURE, native_file_message
 from tests.fixtures import xpwe_builder as fx
 
 # The small bill with item 4 moved under Piano terra / Murature / Ala nord, so
@@ -218,12 +219,22 @@ async def test_the_safety_item_and_the_source_pass_validation(imported) -> None:
 async def test_a_native_project_file_is_refused_in_the_readers_language(http_client, auth_headers, boq_id) -> None:
     resp = await http_client.post(
         f"/api/v1/boq/boqs/{boq_id}/import/auto/",
-        files={"file": ("progetto.dcf", b"\x00\x01binary project\x00", "application/octet-stream")},
+        files={
+            "file": (
+                "progetto.dcf",
+                # The refusal code is chosen by the container signature, not by
+                # the .dcf name: only the native signature earns "not XML"
+                # (xpwe.py is_native_project_file / NATIVE_PROJECT_SIGNATURE).
+                NATIVE_PROJECT_SIGNATURE + b"\x00\x01binary project\x00",
+                "application/octet-stream",
+            )
+        },
         headers={**auth_headers, "Accept-Language": "de"},
     )
     assert resp.status_code == 400, resp.text[:300]
     detail = resp.json().get("detail")
     assert detail["code"] == "xpwe_not_xml", detail
+    assert detail["message"] == native_file_message("de"), detail
     assert "XPWE" in detail["message"]
     assert "Export the estimate" not in detail["message"], f"refusal came back in English: {detail}"
     assert "Could not parse file as" not in str(detail), "the server still composes an English sentence around it"

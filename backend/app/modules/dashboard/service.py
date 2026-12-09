@@ -1665,14 +1665,9 @@ async def compute_project_sub_insurance(
     from app.modules.subcontractors.insurance import InsuranceComplianceService  # noqa: PLC0415
 
     svc = InsuranceComplianceService(session)
-    counts = {"compliant": 0, "expiring": 0, "non_compliant": 0}
-    blocked = 0
-    for p in projects:
-        dash = await svc.project_dashboard(p.id)
-        for k, v in dash["counts"].items():
-            counts[k] = counts.get(k, 0) + v
-        blocked += sum(1 for pay in dash["gated_payments"] if pay["blocked"])
-    return {**counts, "blocked_payments": blocked}
+    summary = await svc.portfolio_summary([p.id for p in projects])
+    counts = summary["counts"]
+    return {**counts, "blocked_payments": summary["blocked_payments"]}
 
 
 _COMPUTE_MAP: dict[str, Any] = {

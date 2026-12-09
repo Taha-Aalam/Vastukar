@@ -403,7 +403,10 @@ class TestThePromptAsksForTheBaseModuleAndSuggestions:
         assert service.system_prompt(None) == service.SYSTEM_PROMPT
         assert "in German." in service.system_prompt("de")
         assert "in Portuguese." in service.system_prompt("pt-BR")
-        assert "the language with the tag kk" in service.system_prompt("kk")
+        # `kk` (Kazakh) is now a shipped locale with its own name in the core
+        # registry; the unknown-tag branch needs a tag that registry does not
+        # carry, or the assertion would be testing a name instead of a fallback.
+        assert "the language with the tag zu" in service.system_prompt("zu")
 
     def test_every_language_the_suggester_knows_has_a_name_for_the_assistant(self) -> None:
         assert set(service.LANGUAGE_NAMES) == set(suggest.LANGUAGES)
@@ -709,7 +712,11 @@ class TestEveryLinkTargetPointsAtSomethingReal:
 class TestTheWizardLanguagesAreAccepted:
     def test_every_shipped_locale_code_passes_the_request_pattern(self) -> None:
         source = (REPO_ROOT / "frontend" / "src" / "app" / "i18n.ts").read_text(encoding="utf-8")
-        block = source[source.index("export const SUPPORTED_LANGUAGES") :]
+        # i18n.ts:76 keeps the full shipped registry in ALL_LANGUAGES;
+        # i18n.ts:183 derives the offered SUPPORTED_LANGUAGES from it through
+        # ENABLED_LOCALES (i18n.ts:39). Only the offered subset is a filtered
+        # expression, so the shipped codes live in the ALL_LANGUAGES literal.
+        block = source[source.index("export const ALL_LANGUAGES") :]
         block = block[: block.index("];")]
         codes = re.findall(r"code: '([^']+)'", block)
         assert len(codes) > 20, "the language list was not found, so this proves nothing"

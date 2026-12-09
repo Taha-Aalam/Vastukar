@@ -64415,6 +64415,8 @@ const resource = {
     "offers.contract_needs_permission": "Du kan godkänna offerten, men för att skapa avtalet krävs behörighet för avtal.",
     "offers.widget.title": "Offerter",
     "offers.export_internal_pdf": "Intern kalkyl (PDF)",
+    "header.background_jobs": "Bakgrundsjobb",
+    "theme.language": "Språk",
   }
 } as { translation: Record<string, string> };
 
