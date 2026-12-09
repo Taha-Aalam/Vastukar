@@ -63760,6 +63760,8 @@ const resource = {
     "offers.contract_needs_permission": "می‌توانید پیشنهاد را بپذیرید، اما ایجاد قرارداد به مجوز قراردادها نیاز دارد.",
     "offers.widget.title": "پیشنهادها",
     "offers.export_internal_pdf": "برآورد داخلی (PDF)",
+    "header.background_jobs": "کارهای پس‌زمینه",
+    "theme.language": "زبان",
   }
 } as { translation: Record<string, string> };
 

@@ -65398,6 +65398,8 @@ const resource = {
     "offers.to_fix_many": "{{count}} do poprawy",
     "offers.valid_days_few": "{{count}} dni",
     "offers.valid_days_many": "{{count}} dni",
+    "header.background_jobs": "Zadania w tle",
+    "theme.language": "Język",
   }
 } as { translation: Record<string, string> };
 

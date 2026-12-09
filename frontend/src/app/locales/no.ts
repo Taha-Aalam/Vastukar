@@ -63800,6 +63800,8 @@ const resource = {
     "offers.contract_needs_permission": "Du kan akseptere tilbudet, men å opprette kontrakten krever tillatelsen for kontrakter.",
     "offers.widget.title": "Tilbud",
     "offers.export_internal_pdf": "Internt overslag (PDF)",
+    "header.background_jobs": "Bakgrunnsjobber",
+    "theme.language": "Språk",
   }
 } as { translation: Record<string, string> };
 
