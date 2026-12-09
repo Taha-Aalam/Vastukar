@@ -63750,6 +63750,8 @@ const resource = {
     "offers.contract_needs_permission": "Võite pakkumise vastu võtta, kuid lepingu loomiseks on vaja lepingute õigust.",
     "offers.widget.title": "Pakkumised",
     "offers.export_internal_pdf": "Sisemine eelarve (PDF)",
+    "header.background_jobs": "Taustatööd",
+    "theme.language": "Keel",
   }
 } as { translation: Record<string, string> };
 

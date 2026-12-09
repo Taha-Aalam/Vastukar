@@ -63544,6 +63544,8 @@ const resource = {
     "offers.contract_needs_permission": "Bạn có thể chấp nhận báo giá, nhưng tạo hợp đồng cần quyền hợp đồng.",
     "offers.widget.title": "Báo giá",
     "offers.export_internal_pdf": "Dự toán nội bộ (PDF)",
+    "header.background_jobs": "Công việc nền",
+    "theme.language": "Ngôn ngữ",
   }
 } as { translation: Record<string, string> };
 

@@ -65068,6 +65068,8 @@ const resource = {
     "offers.contract_needs_permission": "見積書は承諾できますが、契約の作成には契約の権限が必要です。",
     "offers.widget.title": "見積書",
     "offers.export_internal_pdf": "社内用積算（PDF）",
+    "header.background_jobs": "バックグラウンドジョブ",
+    "theme.language": "言語",
   }
 } as { translation: Record<string, string> };
 

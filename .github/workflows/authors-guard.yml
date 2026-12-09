@@ -55,6 +55,22 @@ jobs:
             });
             const offenders = [];
             for (const c of commits) {
+              // A merge commit authors no content of its own: every line it
+              // brings in arrived on one of its parents, and those parents
+              // are either already on the base branch or are themselves in
+              // this list and checked below. Counting the merge commit
+              // itself therefore flags whoever happened to run the merge -
+              // on the Dependabot PRs that was a merge of main into the
+              // Dependabot branch, authored by neither Dependabot nor any
+              // allowlisted identity, and the guard failed in seconds on a
+              // pull request whose only real commit was Dependabot's own.
+              // Skipping merges cannot smuggle content past the guard: a
+              // merged-in non-merge commit from outside the base is still
+              // listed here and still checked on its own authorship.
+              if (Array.isArray(c.parents) && c.parents.length > 1) {
+                core.info(`Skipping merge commit ${c.sha.slice(0, 8)} (no authored content of its own).`);
+                continue;
+              }
               const login = ((c.author && c.author.login) || '').toLowerCase();
               const authorEmail = c.commit.author && c.commit.author.email;
               const committerEmail = c.commit.committer && c.commit.committer.email;

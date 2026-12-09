@@ -58780,6 +58780,8 @@ const resource = {
     "offers.to_fix_many": "{{count}} por corregir",
     "offers.valid_days_many": "{{count}} días",
     // --- /Draft lender preparation ---
+    "header.background_jobs": "Tareas en segundo plano",
+    "theme.language": "Idioma",
   }
 } as { translation: Record<string, string> };
 

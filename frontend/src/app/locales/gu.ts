@@ -66645,6 +66645,8 @@ const resource = {
     "workforce.more_findings_other": "અને {{count}} વધુ",
     "workforce.row_sub_one": "{{count}} ઉપલબ્ધ · પીક ટૂંકા {{short}}",
     "workforce.row_sub_other": "{{count}} ઉપલબ્ધ · પીક ટૂંકા {{short}}",
+    "header.background_jobs": "પૃષ્ઠભૂમિ નોકરીઓ",
+    "theme.language": "ભાષા",
   }
 } as { translation: Record<string, string> };
 
