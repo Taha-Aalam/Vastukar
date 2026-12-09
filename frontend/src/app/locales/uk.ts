@@ -65945,6 +65945,8 @@ const resource = {
     "offers.to_fix_many": "До виправлення: {{count}}",
     "offers.valid_days_few": "{{count}} дні",
     "offers.valid_days_many": "{{count}} днів",
+    "header.background_jobs": "Фонові завдання",
+    "theme.language": "Мова",
   }
 } as { translation: Record<string, string> };
 

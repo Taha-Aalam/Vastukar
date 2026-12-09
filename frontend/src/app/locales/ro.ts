@@ -64161,6 +64161,8 @@ const resource = {
     "offers.items_summary_few": "{{count}} articole · net {{net}}",
     "offers.to_fix_few": "{{count}} de corectat",
     "offers.valid_days_few": "{{count}} zile",
+    "header.background_jobs": "Sarcini de fundal",
+    "theme.language": "Limba",
   }
 } as { translation: Record<string, string> };
 

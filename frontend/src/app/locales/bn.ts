@@ -66663,6 +66663,8 @@ const resource = {
     "cases.submit_a_permit_package_to_the_authority.step.submit.in.requirements": "কর্তৃপক্ষের প্রয়োজনীয়তা",
     "cases.submit_a_permit_package_to_the_authority.step.submit.out.set": "নথি সংগ্রহ",
     "connectors.just_imported_many": "{{count}} নতুন নথি আমদানি করা হয়েছে",
+    "header.background_jobs": "ব্যাকগ্রাউন্ড কাজ",
+    "theme.language": "ভাষা",
   }
 } as { translation: Record<string, string> };
 

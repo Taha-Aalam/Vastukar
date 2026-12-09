@@ -63804,6 +63804,8 @@ const resource = {
     "offers.contract_needs_permission": "Можете да приемете офертата, но за създаване на договор е нужно право за договори.",
     "offers.widget.title": "Оферти",
     "offers.export_internal_pdf": "Вътрешна сметка (PDF)",
+    "header.background_jobs": "Фонови задачи",
+    "theme.language": "Език",
   }
 } as { translation: Record<string, string> };
 
