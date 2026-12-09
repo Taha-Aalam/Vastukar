@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation, useMatch } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { openAiPanel } from '@/shared/lib/actions/askAi';
-import { Search, ChevronDown, ChevronRight, LogOut, User, Settings, Menu, MessageSquarePlus, FolderOpen, CheckCircle2, XCircle, Bug, Loader2, Upload, HelpCircle, GraduationCap, Mail, ExternalLink, Github, Sun, Moon, Monitor, Globe, Sparkles, Clock } from 'lucide-react';
+import { Search, ChevronDown, ChevronRight, LogOut, User, Settings, Menu, MessageSquarePlus, FolderOpen, CheckCircle2, XCircle, Bug, Loader2, Upload, HelpCircle, GraduationCap, Mail, ExternalLink, Code2, Sun, Moon, Monitor, Globe, Sparkles, Clock } from 'lucide-react';
 import clsx from 'clsx';
 import { SUPPORTED_LANGUAGES, getLanguageByCode, changeLanguage } from '../i18n';
 import { sortLanguagesByName } from '@/shared/lib/languageOrder';
@@ -853,7 +853,7 @@ export function BugReportMenu() {
   };
 
   type Channel = {
-    icon: typeof Github;
+    icon: typeof Code2;
     iconColor: string;
     title: string;
     desc: string;
@@ -870,7 +870,7 @@ export function BugReportMenu() {
 
   const channels: Channel[] = [
     {
-      icon: Github,
+      icon: Code2,
       iconColor: 'text-content-primary',
       // Labelled "Report a bug (with logs)" so the primary action people knew
       // from the Help menu lives here, in the dedicated bug menu. It opens a
@@ -1181,7 +1181,7 @@ function HelpMenu() {
             onClick={() => setOpen(false)}
             className="flex w-full items-center gap-2.5 px-3 py-2 text-sm text-content-primary hover:bg-surface-secondary transition-colors"
           >
-            <Github size={14} className="text-content-tertiary shrink-0" />
+            <Code2 size={14} className="text-content-tertiary shrink-0" />
             <span className="flex-1">{t('nav.github', { defaultValue: 'GitHub repository' })}</span>
             <ExternalLink size={11} className="text-content-quaternary shrink-0" />
           </a>
