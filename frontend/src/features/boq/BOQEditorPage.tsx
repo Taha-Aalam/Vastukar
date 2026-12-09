@@ -1548,6 +1548,7 @@ export function BOQEditorPage() {
                   cursor: null,
                   limit: 15,
                 }),
+              getNextPageParam: (lastPage) => lastPage.next_cursor,
               staleTime: 5 * 60 * 1000,
             }),
           ]);
