@@ -66742,6 +66742,8 @@ const resource = {
     "offers.items_summary_many": "{{count}} postes · net {{net}}",
     "offers.to_fix_many": "{{count}} à corriger",
     "offers.valid_days_many": "{{count}} jours",
+    "header.background_jobs": "Tâches en arrière-plan",
+    "theme.language": "Langue",
   }
 } as { translation: Record<string, string> };
 

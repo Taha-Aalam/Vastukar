@@ -293,7 +293,18 @@ def downgrade() -> None:
         ):
             if _index_exists(bind, "oe_costmodel_cost_line", index_name):
                 op.drop_index(index_name, table_name="oe_costmodel_cost_line")
-        op.drop_table("oe_costmodel_cost_line")
+        # Later revisions add FK columns on other cost-model tables pointing
+        # at this one. On a production downgrade those FKs are already gone by
+        # the time this revision runs, but when the schema is created wholesale
+        # from the models and only this one step is cycled, they are still
+        # present and a plain DROP TABLE is refused. Drop the dependents'
+        # constraints with the table on PostgreSQL; the real downgrade chain
+        # loses nothing, because those columns are removed by their own
+        # migrations before this one runs.
+        if bind.dialect.name == "postgresql":
+            op.execute(sa.text("DROP TABLE IF EXISTS oe_costmodel_cost_line CASCADE"))
+        else:
+            op.drop_table("oe_costmodel_cost_line")
 
     # ── Control accounts table ───────────────────────────────────────────
     if _table_exists(bind, "oe_costmodel_control_account"):

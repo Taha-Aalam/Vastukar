@@ -66441,6 +66441,8 @@ const resource = {
     "offers.contract_needs_permission": "Sie können das Angebot annehmen, für den Vertrag fehlt jedoch die Berechtigung für Verträge.",
     "offers.widget.title": "Angebote",
     "offers.export_internal_pdf": "Interne Kalkulation (PDF)",
+    "header.background_jobs": "Hintergrundaufgaben",
+    "theme.language": "Sprache",
   }
 } as { translation: Record<string, string> };
 

@@ -66365,6 +66365,8 @@ const resource = {
     "offers.contract_needs_permission": "Az ajánlatot elfogadhatja, de a szerződés létrehozásához szerződési jogosultság kell.",
     "offers.widget.title": "Ajánlatok",
     "offers.export_internal_pdf": "Belső költségvetés (PDF)",
+    "header.background_jobs": "Háttérfeladatok",
+    "theme.language": "Nyelv",
   }
 } as { translation: Record<string, string> };
 

@@ -63917,6 +63917,8 @@ const resource = {
     "offers.contract_needs_permission": "Сунушту кабыл алса болот, бирок келишим түзүү үчүн келишимдерге уруксат керек.",
     "offers.widget.title": "Сунуштар",
     "offers.export_internal_pdf": "Ички смета (PDF)",
+    "header.background_jobs": "Фондук тапшырмалар",
+    "theme.language": "Тили",
   }
 } as { translation: Record<string, string> };
 
