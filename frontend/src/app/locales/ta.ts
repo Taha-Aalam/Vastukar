@@ -66645,6 +66645,8 @@ const resource = {
     "workforce.more_findings_other": "மேலும் {{count}}",
     "workforce.row_sub_one": "{{count}} கிடைக்கிறது · உச்சக் குறுகிய {{short}}",
     "workforce.row_sub_other": "{{count}} கிடைக்கிறது · உச்சக் குறுகிய {{short}}",
+    "header.background_jobs": "பின்னணி வேலைகள்",
+    "theme.language": "மொழி",
   }
 } as { translation: Record<string, string> };
 

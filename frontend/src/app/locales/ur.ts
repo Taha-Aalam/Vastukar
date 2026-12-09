@@ -66665,6 +66665,8 @@ const resource = {
     "cases.submit_a_permit_package_to_the_authority.step.submit.in.requirements": "اتھارٹی کے تقاضے",
     "cases.submit_a_permit_package_to_the_authority.step.submit.out.set": "دستاویزات کا مجموعہ",
     "connectors.just_imported_many": "{{count}} نئی دستاویزات درآمد کی گئیں۔",
+    "header.background_jobs": "پس منظر کام",
+    "theme.language": "زبان",
   }
 } as { translation: Record<string, string> };
 

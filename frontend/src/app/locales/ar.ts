@@ -67002,6 +67002,8 @@ const resource = {
     "offers.valid_days_two": "يومان",
     "offers.valid_days_few": "{{count}} أيام",
     "offers.valid_days_many": "{{count}} يومًا",
+    "header.background_jobs": "المهام الخلفية",
+    "theme.language": "اللغة",
   }
 } as { translation: Record<string, string> };
 

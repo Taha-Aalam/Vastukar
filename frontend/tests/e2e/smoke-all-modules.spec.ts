@@ -18,7 +18,11 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 const API = process.env.OE_TEST_API_URL ?? 'http://127.0.0.1:8000';
-const DEMO_EMAIL = process.env.OE_TEST_DEMO_EMAIL ?? 'demo@openconstructionerp.com';
+// PR #13 rebranded the seeded demo identities to @vastukar.com. The
+// demo-login endpoint whitelists those addresses exactly (see
+// backend/app/core/demo_accounts.py), so the harness must ask for the
+// rebranded account or every leg gets a generic 401.
+const DEMO_EMAIL = process.env.OE_TEST_DEMO_EMAIL ?? 'demo@vastukar.com';
 
 // Exact text WebKit and Chromium raise as a pageerror; see the handler below.
 const RESIZE_OBSERVER_LOOP = 'ResizeObserver loop completed with undelivered notifications.';

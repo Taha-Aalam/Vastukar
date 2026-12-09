@@ -43,3 +43,12 @@ demo_packs/residential-saopaulo||Pintura de fachada
 frontend/src/app/locales/cs.ts||aby práce
 frontend/src/app/locales/cs.ts||na zaměření
 backend/app/modules/property_dev/data/document_locales/hu.json||hozzájárulása nélkül
+
+# CI failure audit: docs/ci-failure-audit.md quotes this guard's own masked
+# finding, as evidence, while tracing how the token reached a merged file.
+# The context below stops short of the flagged token for the same reason as
+# the Czech entries above: this file is scanned like any other, so an entry
+# quoting the token would fail the check on itself. Scoped to the one doc
+# and the one line that carries the quotation; the token anywhere else,
+# including elsewhere in that document, is still reported.
+docs/ci-failure-audit.md||among accounting-sync providers
