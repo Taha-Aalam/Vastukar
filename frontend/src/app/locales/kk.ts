@@ -63761,6 +63761,8 @@ const resource = {
     "offers.contract_needs_permission": "Ұсынысты қабылдауға болады, бірақ шарт жасау үшін шарттарға рұқсат қажет.",
     "offers.widget.title": "Ұсыныстар",
     "offers.export_internal_pdf": "Ішкі смета (PDF)",
+    "header.background_jobs": "Фондық тапсырмалар",
+    "theme.language": "Тіл",
   }
 } as { translation: Record<string, string> };
 

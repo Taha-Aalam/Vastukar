@@ -64171,6 +64171,8 @@ const resource = {
     "offers.items_summary_few": "{{count}} stavke · neto {{net}}",
     "offers.to_fix_few": "{{count}} za ispravak",
     "offers.valid_days_few": "{{count}} dana",
+    "header.background_jobs": "Pozadinski poslovi",
+    "theme.language": "Jezik",
   }
 } as { translation: Record<string, string> };
 

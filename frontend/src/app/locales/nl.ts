@@ -64681,6 +64681,8 @@ const resource = {
     "offers.contract_needs_permission": "U kunt de offerte accepteren, maar voor het aanmaken van het contract is de machtiging voor contracten nodig.",
     "offers.widget.title": "Offertes",
     "offers.export_internal_pdf": "Interne raming (PDF)",
+    "header.background_jobs": "Achtergrondtaken",
+    "theme.language": "Taal",
   }
 } as { translation: Record<string, string> };
 

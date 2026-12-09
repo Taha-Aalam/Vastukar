@@ -66735,6 +66735,8 @@ const resource = {
     "offers.items_summary_many": "{{count}} itens · líquido {{net}}",
     "offers.to_fix_many": "{{count}} por corrigir",
     "offers.valid_days_many": "{{count}} dias",
+    "header.background_jobs": "Tarefas em segundo plano",
+    "theme.language": "Idioma",
   }
 } as { translation: Record<string, string> };
 
