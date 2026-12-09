@@ -11,8 +11,10 @@
  *          via addInitScript so the app boots logged-in).
  *        - `accessToken`: the raw JWT (for API fixture and helpers).
  *
- * Demo creds: per MEMORY, the canonical demo user is
- *   demo@openconstructionerp.com (NOT openestimate.io — note the "r").
+ * Demo creds: the PR #13 rebrand renamed the seeded demo identities to the
+ * @vastukar.com domain (see backend/app/core/demo_accounts.py). The demo-login
+ * endpoint whitelists that domain exactly; the old @openconstructionerp.com
+ * address is not seeded and returns a generic 401.
  */
 import { test as base, type Page, type APIRequestContext } from '@playwright/test';
 import fs from 'node:fs';
@@ -26,8 +28,8 @@ const AUTH_FILE = path.join(AUTH_DIR, 'demo.json');
 
 const API_URL = process.env.OE_TEST_API_URL ?? 'http://localhost:8000';
 export const DEMO_USER = {
-  email: process.env.OE_TEST_DEMO_EMAIL ?? 'demo@openconstructionerp.com',
-  password: process.env.OE_TEST_DEMO_PASSWORD ?? 'OpenEstimate2024!',
+  email: process.env.OE_TEST_DEMO_EMAIL ?? 'demo@vastukar.com',
+  password: process.env.OE_TEST_DEMO_PASSWORD ?? 'DemoPass1234!',
 };
 
 interface AuthBundle {
