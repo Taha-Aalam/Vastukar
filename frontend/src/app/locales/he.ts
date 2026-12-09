@@ -64120,6 +64120,8 @@ const resource = {
     "offers.items_summary_two": "{{count}} פריטים · נטו {{net}}",
     "offers.to_fix_two": "{{count}} לתיקון",
     "offers.valid_days_two": "יומיים",
+    "header.background_jobs": "משימות רקע",
+    "theme.language": "שפה",
   }
 } as { translation: Record<string, string> };
 
