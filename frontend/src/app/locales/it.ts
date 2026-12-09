@@ -65043,6 +65043,8 @@ const resource = {
     "offers.items_summary_many": "{{count}} voci · netto {{net}}",
     "offers.to_fix_many": "{{count}} da correggere",
     "offers.valid_days_many": "{{count}} giorni",
+    "header.background_jobs": "Attività in background",
+    "theme.language": "Lingua",
   }
 } as { translation: Record<string, string> };
 

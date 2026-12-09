@@ -63804,6 +63804,8 @@ const resource = {
     "offers.contract_needs_permission": "Voit hyväksyä tarjouksen, mutta sopimuksen luominen vaatii sopimusoikeuden.",
     "offers.widget.title": "Tarjoukset",
     "offers.export_internal_pdf": "Sisäinen kustannusarvio (PDF)",
+    "header.background_jobs": "Taustatyöt",
+    "theme.language": "Kieli",
   }
 } as { translation: Record<string, string> };
 
