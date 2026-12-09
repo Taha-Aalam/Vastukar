@@ -397,6 +397,92 @@ class InsuranceComplianceService:
             "gated_payments": payments,
         }
 
+    async def portfolio_summary(self, project_ids: Sequence[uuid.UUID], *, as_at: date | None = None) -> dict[str, Any]:
+        """Counts and blocked payments across many projects in a bounded number of queries.
+
+        :meth:`project_dashboard` answers the same questions for one project,
+        but calling it once per project makes the dashboard rollup issue a
+        query per project (and two more per subcontractor and payment). This
+        set-based twin fetches agreements, certificates, live payments and the
+        newest overrides in four queries total, then reuses the pure helpers
+        that the single-project path uses to reach the same verdicts.
+        """
+        ref = as_at or date.today()
+        counts = {"compliant": 0, "expiring": 0, "non_compliant": 0}
+        empty = {"counts": counts, "blocked_payments": 0}
+        if not project_ids:
+            return empty
+
+        agreements = list(
+            (
+                await self.session.execute(
+                    select(SubcontractAgreement).where(SubcontractAgreement.project_id.in_(project_ids))
+                )
+            )
+            .scalars()
+            .all()
+        )
+        if not agreements:
+            return empty
+
+        sub_ids = sorted({a.subcontractor_id for a in agreements}, key=str)
+        certs_by_sub: dict[uuid.UUID, list[Certificate]] = {sid: [] for sid in sub_ids}
+        for cert in (
+            (await self.session.execute(select(Certificate).where(Certificate.subcontractor_id.in_(sub_ids))))
+            .scalars()
+            .all()
+        ):
+            certs_by_sub.setdefault(cert.subcontractor_id, []).append(cert)
+
+        reasons_by_sub: dict[uuid.UUID, list[str]] = {}
+        for sid in sub_ids:
+            certs = certs_by_sub[sid]
+            reasons = lapsed_mandatory_reasons(certs, ref)
+            status = overall_status([certificate_payload(c, ref) for c in certs], bool(reasons))
+            counts[status] += 1
+            if reasons:
+                reasons_by_sub[sid] = reasons
+
+        agreement_ids = [a.id for a in agreements]
+        sub_by_agreement = {a.id: a.subcontractor_id for a in agreements}
+        pays = list(
+            (
+                await self.session.execute(
+                    select(PaymentApplication).where(
+                        PaymentApplication.agreement_id.in_(agreement_ids),
+                        PaymentApplication.status.in_(("submitted", "foreman_approved", "finance_approved")),
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+        blocked = 0
+        if pays:
+            newest_override: dict[uuid.UUID, PaymentComplianceOverride] = {}
+            for override in (
+                (
+                    await self.session.execute(
+                        select(PaymentComplianceOverride)
+                        .where(PaymentComplianceOverride.payment_application_id.in_([p.id for p in pays]))
+                        .order_by(PaymentComplianceOverride.overridden_at.desc())
+                    )
+                )
+                .scalars()
+                .all()
+            ):
+                newest_override.setdefault(override.payment_application_id, override)
+            for pay in pays:
+                reasons = reasons_by_sub.get(sub_by_agreement[pay.agreement_id], [])
+                if not reasons:
+                    continue
+                override = newest_override.get(pay.id)
+                if override is not None and override_covers(override.covered_reasons or [], reasons):
+                    continue
+                blocked += 1
+
+        return {"counts": counts, "blocked_payments": blocked}
+
     async def run_expiry_alerts(self, *, as_at: date | None = None) -> int:
         """Send one notification per certificate per alert bucket (30 / 14 / 0 days, and expired).
 
