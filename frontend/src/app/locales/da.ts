@@ -20808,7 +20808,6 @@ const resource = {
     "auth.try_demo": "Prøv demo (ingen tilmelding)",
     "login.hero_tagline": "Designet fra bunden til agentæraen: en konstruktions-ERP for menneskelige teams og deres AI-agenter.",
     "login.stat_costs": "omkostningsposter",
-    "login.stat_langs": "sprog",
     "login.stat_regions": "regioner",
     "login.stat_cad": "CAD-formater",
     "login.stat_modules": "moduler",

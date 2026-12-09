@@ -17456,7 +17456,6 @@ const resource = {
     "auth.try_demo": "Experimentar demo (sem registro)",
     "login.hero_tagline": "Projetado desde o início para a era da agência: um ERP de construção para equipes humanas e seus agentes de IA.",
     "login.stat_costs": "itens de custo",
-    "login.stat_langs": "idiomas",
     "login.stat_regions": "regiões",
     "login.stat_cad": "formatos CAD",
     "login.stat_modules": "módulos",

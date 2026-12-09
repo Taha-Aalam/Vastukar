@@ -18882,7 +18882,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "Conceput de la zero pentru era agentică: un ERP de construcție pentru echipele umane și agenții lor AI.",
     "login.stat_costs": "articole de cost",
-    "login.stat_langs": "limbi",
     "login.stat_regions": "regiuni",
     "login.stat_cad": "formate CAD",
     "login.stat_modules": "module",

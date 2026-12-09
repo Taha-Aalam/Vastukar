@@ -19758,7 +19758,6 @@ const resource = {
     "auth.try_demo": "Спробувати демо (без реєстрації)",
     "login.hero_tagline": "Розроблений з нуля для агентської ери: будівельний ERP для команд людей та їхніх агентів ШІ.",
     "login.stat_costs": "позицій вартості",
-    "login.stat_langs": "мов",
     "login.stat_regions": "регіонів",
     "login.stat_cad": "форматів CAD",
     "login.stat_modules": "модулів",

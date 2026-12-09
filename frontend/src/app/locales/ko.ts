@@ -19081,7 +19081,6 @@ const resource = {
     "auth.try_demo": "데모 체험하기 (가입 불필요)",
     "login.hero_tagline": "에이전트 시대를 위해 처음부터 설계된: 인간 팀과 AI 에이전트를 위한 건설 ERP입니다.",
     "login.stat_costs": "원가 항목",
-    "login.stat_langs": "언어",
     "login.stat_regions": "지역",
     "login.stat_cad": "CAD 형식",
     "login.stat_modules": "모듈",

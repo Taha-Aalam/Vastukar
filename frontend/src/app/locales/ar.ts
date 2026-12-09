@@ -20316,7 +20316,6 @@ const resource = {
     "auth.try_demo": "تجربة العرض التوضيحي (بدون تسجيل)",
     "login.hero_tagline": "تم تصميمه من الألف إلى الياء لعصر الوكلاء: نظام تخطيط موارد المؤسسات (ERP) للبناء للفرق البشرية ووكلاء الذكاء الاصطناعي الخاصين بهم.",
     "login.stat_costs": "بنود التكلفة",
-    "login.stat_langs": "لغة",
     "login.stat_regions": "منطقة",
     "login.stat_cad": "صيغ CAD",
     "login.stat_modules": "وحدة",

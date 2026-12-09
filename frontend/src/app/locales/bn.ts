@@ -18446,7 +18446,6 @@ const resource = {
     "auth.try_demo": "ডেমো চেষ্টা করুন (সাইনআপ ছাড়া)",
     "login.hero_tagline": "এজেন্টিক যুগের জন্য শুরু থেকে ডিজাইন করা: মানব দল এবং তাদের AI এজেন্টদের জন্য একটি নির্মাণ ERP।",
     "login.stat_costs": "কস্ট আইটেম",
-    "login.stat_langs": "ভাষা",
     "login.stat_regions": "অঞ্চল",
     "login.stat_cad": "CAD ফরম্যাট",
     "login.stat_modules": "মডিউল",

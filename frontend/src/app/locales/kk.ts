@@ -18760,7 +18760,6 @@ const resource = {
     "auth.try_demo": "Демоны байқау (тіркелусіз)",
     "login.hero_tagline": "Агенттік дәуір үшін басынан бастап жасалған: адам топтары мен олардың AI агенттеріне арналған құрылыс ERP.",
     "login.stat_costs": "шығын позициясы",
-    "login.stat_langs": "тіл",
     "login.stat_regions": "өңір",
     "login.stat_cad": "CAD пішімі",
     "login.stat_modules": "модуль",

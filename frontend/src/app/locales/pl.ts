@@ -19718,7 +19718,6 @@ const resource = {
     "auth.try_demo": "Wypróbuj demo (bez rejestracji)",
     "login.hero_tagline": "Zaprojektowany od podstaw z myślą o epoce agentycznej: ERP konstrukcyjny dla zespołów ludzkich i ich agentów AI.",
     "login.stat_costs": "pozycji kosztorysowych",
-    "login.stat_langs": "języków",
     "login.stat_regions": "regionów",
     "login.stat_cad": "formatów CAD",
     "login.stat_modules": "modułów",

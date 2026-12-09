@@ -20321,7 +20321,6 @@ const resource = {
     "auth.try_demo": "ડેમો અજમાવી જુઓ (કોઈ સાઇનઅપ નથી)",
     "login.hero_tagline": "એજેન્ટિક યુગ માટે શરૂઆતથી ડિઝાઇન કરેલું: માનવ ટીમો અને તેમના AI એજન્ટો માટે એક બાંધકામ ERP.",
     "login.stat_costs": "કિંમતની વસ્તુઓ",
-    "login.stat_langs": "ભાષાઓ",
     "login.stat_regions": "પ્રદેશો",
     "login.stat_cad": "CAD ફોર્મેટ્સ",
     "login.stat_modules": "મોડ્યુલો",

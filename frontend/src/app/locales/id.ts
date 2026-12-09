@@ -18521,7 +18521,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "Yang dirancang dari awal untuk era agen: ERP konstruksi untuk tim manusia dan agen AI mereka.",
     "login.stat_costs": "item biaya",
-    "login.stat_langs": "bahasa",
     "login.stat_regions": "wilayah",
     "login.stat_cad": "format CAD",
     "login.stat_modules": "modul",

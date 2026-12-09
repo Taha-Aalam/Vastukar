@@ -18815,7 +18815,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "एजेंटिक युग के लिए शुरू से डिज़ाइन किया गया: मानव टीमों और उनके AI एजेंटों के लिए एक निर्माण ERP।",
     "login.stat_costs": "लागत मदें",
-    "login.stat_langs": "भाषाएँ",
     "login.stat_regions": "क्षेत्र",
     "login.stat_cad": "CAD प्रारूप",
     "login.stat_modules": "मॉड्यूल",

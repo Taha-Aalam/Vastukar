@@ -18604,7 +18604,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "Joka on suunniteltu alusta alkaen agenttien aikakaudelle: rakentamisen ERP ihmisryhmille ja niiden tekoälyagenteille.",
     "login.stat_costs": "kustannusriviä",
-    "login.stat_langs": "kieltä",
     "login.stat_regions": "aluetta",
     "login.stat_cad": "CAD-muotoa",
     "login.stat_modules": "moduulia",

@@ -18809,7 +18809,6 @@ const resource = {
     "auth.try_demo": "Δοκιμάστε demo (χωρίς εγγραφή)",
     "login.hero_tagline": "Που σχεδιάστηκε από την αρχή για την εποχή των πρακτόρων: ένα κατασκευαστικό ERP για ανθρώπινες ομάδες και τους πράκτορες AI τους.",
     "login.stat_costs": "στοιχεία κόστους",
-    "login.stat_langs": "γλώσσες",
     "login.stat_regions": "περιοχές",
     "login.stat_cad": "μορφές CAD",
     "login.stat_modules": "ενότητες",

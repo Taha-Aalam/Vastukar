@@ -20321,7 +20321,6 @@ const resource = {
     "auth.try_demo": "டெமோவை முயற்சிக்கவும் (பதிவு இல்லை)",
     "login.hero_tagline": "ஏஜெண்டிக் யுகத்திற்காக அடித்தளத்திலிருந்து வடிவமைக்கப்பட்ட: மனிதக் குழுக்கள் மற்றும் அவர்களின் AI முகவர்களுக்கான கட்டுமான ERP.",
     "login.stat_costs": "விலை பொருட்கள்",
-    "login.stat_langs": "மொழிகள்",
     "login.stat_regions": "பிராந்தியங்கள்",
     "login.stat_cad": "CAD வடிவங்கள்",
     "login.stat_modules": "தொகுதிகள்",

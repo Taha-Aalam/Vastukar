@@ -20321,7 +20321,6 @@ const resource = {
     "auth.try_demo": "ਡੈਮੋ ਅਜ਼ਮਾਓ (ਕੋਈ ਸਾਈਨ ਅੱਪ ਨਹੀਂ)",
     "login.hero_tagline": "ਏਜੰਟਿਕ ਯੁੱਗ ਲਈ ਸ਼ੁਰੂ ਤੋਂ ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਗਿਆ: ਮਨੁੱਖੀ ਟੀਮਾਂ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ AI ਏਜੰਟਾਂ ਲਈ ਇੱਕ ਉਸਾਰੀ ERP।",
     "login.stat_costs": "ਲਾਗਤ ਆਈਟਮਾਂ",
-    "login.stat_langs": "ਭਾਸ਼ਾਵਾਂ",
     "login.stat_regions": "ਖੇਤਰ",
     "login.stat_cad": "CAD ਫਾਰਮੈਟ",
     "login.stat_modules": "ਮੋਡੀਊਲ",

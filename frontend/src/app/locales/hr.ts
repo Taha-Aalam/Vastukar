@@ -18663,7 +18663,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "Dizajniran iz temelja za agencijsko doba: građevinski ERP za ljudske timove i njihove AI agente.",
     "login.stat_costs": "stavki troškova",
-    "login.stat_langs": "jezika",
     "login.stat_regions": "regija",
     "login.stat_cad": "CAD formata",
     "login.stat_modules": "modula",

@@ -20321,7 +20321,6 @@ const resource = {
     "auth.try_demo": "డెమో ప్రయత్నించండి (సైన్అప్ లేదు)",
     "login.hero_tagline": "ఏజెంటిక్ యుగం కోసం మూలం నుంచి రూపొందించిన: మానవ బృందాలు మరియు వాటి AI ఏజెంట్ల కోసం ఒక నిర్మాణ ERP.",
     "login.stat_costs": "ఖర్చు వస్తువులు",
-    "login.stat_langs": "భాషలు",
     "login.stat_regions": "ప్రాంతాలు",
     "login.stat_cad": "CAD ఫార్మాట్‌లు",
     "login.stat_modules": "మాడ్యూల్స్",

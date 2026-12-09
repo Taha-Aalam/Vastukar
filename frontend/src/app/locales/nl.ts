@@ -17992,7 +17992,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "Die vanaf de basis is ontworpen voor het agententijdperk: een constructie-ERP voor menselijke teams en hun AI-agenten.",
     "login.stat_costs": "kostenposten",
-    "login.stat_langs": "talen",
     "login.stat_regions": "regio's",
     "login.stat_cad": "CAD-formaten",
     "login.stat_modules": "modules",

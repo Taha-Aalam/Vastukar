@@ -19081,7 +19081,6 @@ const resource = {
     "auth.try_demo": "デモを試す（登録不要）",
     "login.hero_tagline": "エージェント時代に向けてゼロから設計された: 人間のチームとその AI エージェント向けの建設 ERP。",
     "login.stat_costs": "コスト項目",
-    "login.stat_langs": "言語",
     "login.stat_regions": "地域",
     "login.stat_cad": "CAD形式",
     "login.stat_modules": "モジュール",

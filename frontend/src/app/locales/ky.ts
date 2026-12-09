@@ -17279,7 +17279,6 @@ const resource = {
     "auth.try_demo": "Демону сынап көрүү (катталуусуз)",
     "login.hero_tagline": "Агенттик доор үчүн башынан баштап иштелип чыккан: адам топтору жана алардын AI агенттери үчүн курулуш ERP.",
     "login.stat_costs": "наркы позициялары",
-    "login.stat_langs": "тилдер",
     "login.stat_regions": "аймактар",
     "login.stat_cad": "CAD форматтары",
     "login.stat_modules": "модулдар",

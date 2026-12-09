@@ -18408,7 +18408,6 @@ const resource = {
     "auth.try_demo": "Essayer la démo (sans inscription)",
     "login.hero_tagline": "Conçu dès le départ pour l’ère agentique : un ERP de construction pour les équipes humaines et leurs agents IA.",
     "login.stat_costs": "éléments de coût",
-    "login.stat_langs": "langues",
     "login.stat_regions": "régions",
     "login.stat_cad": "formats CAO",
     "login.stat_modules": "modules",

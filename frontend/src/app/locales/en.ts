@@ -16786,7 +16786,6 @@ const resource = {
     "auth.try_demo": "Try demo (no signup)",
     "login.hero_tagline": "Designed from the ground up for the agentic era: a construction ERP for human teams and their AI agents.",
     "login.stat_costs": "cost items",
-    "login.stat_langs": "languages",
     "login.stat_regions": "regions",
     "login.stat_cad": "CAD formats",
     "login.stat_modules": "modules",

@@ -18936,7 +18936,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "Агентын эрин үед зориулагдсан: хүний багууд болон тэдний хиймэл оюун ухааны агентуудад зориулсан барилгын ERP.",
     "login.stat_costs": "өртгийн зүйл",
-    "login.stat_langs": "хэл",
     "login.stat_regions": "бүс",
     "login.stat_cad": "CAD формат",
     "login.stat_modules": "модуль",

@@ -468,24 +468,6 @@ export function LoginPage() {
           {t('login.hero_tagline', { defaultValue: 'Designed from the ground up for the agentic era: a construction ERP for human teams and their AI agents.' })}
         </h2>
 
-        {/* Subhead */}
-        <p className="mt-4 text-base text-content-secondary leading-relaxed max-w-md animate-stagger-in" style={{ animationDelay: '120ms' }}>
-          {t('login.hero_desc', { defaultValue: 'BOQ editing, 4D scheduling, 5D cost model, and tendering in one workspace.' })}
-        </p>
-
-        {/* Checkable capabilities - no unverified counts. */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-content-secondary animate-stagger-in" style={{ animationDelay: '180ms' }}>
-          <span>{t('nav.boq', { defaultValue: 'Bill of Quantities' })}</span>
-          <span aria-hidden className="text-content-quaternary">·</span>
-          <span>{String(SUPPORTED_LANGUAGES.length)} {t('login.stat_langs', { defaultValue: 'languages' })}</span>
-          <span aria-hidden className="text-content-quaternary">·</span>
-          <span>{t('nav.schedule', { defaultValue: '4D Schedule' })}</span>
-          <span aria-hidden className="text-content-quaternary">·</span>
-          <span>{t('about.cap.costmodel', { defaultValue: '5D Cost Model' })}</span>
-          <span aria-hidden className="text-content-quaternary">·</span>
-          <span>{t('about.cap.tendering', { defaultValue: 'Tendering & Bids' })}</span>
-        </div>
-
         {/* Divider */}
         <div className="my-4 h-px bg-border-light animate-stagger-in" style={{ animationDelay: '220ms' }} />
 

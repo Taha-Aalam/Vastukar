@@ -18822,7 +18822,6 @@ const resource = {
     "auth.try_demo": "Probar demo (sin registro)",
     "login.hero_tagline": "Diseñado desde cero para la era agentic: un ERP de construcción para equipos humanos y sus agentes de IA.",
     "login.stat_costs": "partidas de coste",
-    "login.stat_langs": "idiomas",
     "login.stat_regions": "regiones",
     "login.stat_cad": "formatos CAD",
     "login.stat_modules": "módulos",

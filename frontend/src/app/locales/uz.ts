@@ -19519,7 +19519,6 @@ const resource = {
     "auth.try_demo": "Demo versiyani sinab koʻring (roʻyxatdan oʻtmasdan)",
     "login.hero_tagline": "Agentlik davri uchun boshidan ishlab chiqilgan: inson jamoalari va ularning AI agentlari uchun qurilish ERP.",
     "login.stat_costs": "narx bandlari",
-    "login.stat_langs": "tillar",
     "login.stat_regions": "hududlar",
     "login.stat_cad": "CAD formatlari",
     "login.stat_modules": "modul",

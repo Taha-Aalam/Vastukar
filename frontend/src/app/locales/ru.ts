@@ -20649,7 +20649,6 @@ const resource = {
     "auth.try_demo": "Попробовать демо (без регистрации)",
     "login.hero_tagline": "Разработанная с нуля для агентской эры: строительная ERP для человеческих команд и их ИИ-агентов.",
     "login.stat_costs": "сметных позиций",
-    "login.stat_langs": "языков",
     "login.stat_regions": "регионов",
     "login.stat_cad": "CAD-форматов",
     "login.stat_modules": "модулей",

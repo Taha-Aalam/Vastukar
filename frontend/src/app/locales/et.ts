@@ -19411,7 +19411,6 @@ const resource = {
     "auth.try_demo": "Proovi demoversiooni (registreerimiseta)",
     "login.hero_tagline": "Mis on algusest peale loodud agentide ajastu jaoks: ehitus-ERP inimmeeskondadele ja nende tehisintellekti agentidele.",
     "login.stat_costs": "kuluartiklit",
-    "login.stat_langs": "keelt",
     "login.stat_regions": "piirkonda",
     "login.stat_cad": "CAD-vormingut",
     "login.stat_modules": "moodulit",

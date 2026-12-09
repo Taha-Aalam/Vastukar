@@ -20321,7 +20321,6 @@ const resource = {
     "auth.try_demo": "डेमो वापरून पहा (साइन अप नाही)",
     "login.hero_tagline": "एजेंटिक युगासाठी पायापासून डिझाइन केलेले: मानव संघ आणि त्यांच्या AI एजेंटांसाठी एक बांधकाम ERP.",
     "login.stat_costs": "किंमतीच्या वस्तू",
-    "login.stat_langs": "भाषा",
     "login.stat_regions": "प्रदेश",
     "login.stat_cad": "CAD स्वरूप",
     "login.stat_modules": "मॉड्यूल्स",

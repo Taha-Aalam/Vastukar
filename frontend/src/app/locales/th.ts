@@ -18668,7 +18668,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "ที่ออกแบบตั้งแต่ต้นจนจบสำหรับยุคตัวแทน: ERP การก่อสร้างสำหรับทีมงานมนุษย์และตัวแทน AI",
     "login.stat_costs": "รายการต้นทุน",
-    "login.stat_langs": "ภาษา",
     "login.stat_regions": "ภูมิภาค",
     "login.stat_cad": "รูปแบบ CAD",
     "login.stat_modules": "โมดูล",

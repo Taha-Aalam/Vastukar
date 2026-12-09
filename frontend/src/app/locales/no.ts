@@ -20580,7 +20580,6 @@ const resource = {
     "auth.try_demo": "Prøv demo (ingen registrering)",
     "login.hero_tagline": "Designet fra grunnen av for agenttiden: en konstruksjons-ERP for menneskelige team og deres AI-agenter.",
     "login.stat_costs": "kostnadsposter",
-    "login.stat_langs": "språk",
     "login.stat_regions": "regioner",
     "login.stat_cad": "CAD-formater",
     "login.stat_modules": "moduler",

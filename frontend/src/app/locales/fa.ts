@@ -18726,7 +18726,6 @@ const resource = {
     "auth.try_demo": "امتحان نسخه آزمایشی (بدون ثبت‌نام)",
     "login.hero_tagline": "طراحی شده از پایه برای دوره نمایندگی: یک ERP ساخت و ساز برای تیم های انسانی و عوامل هوش مصنوعی آنها.",
     "login.stat_costs": "قلم هزینه",
-    "login.stat_langs": "زبان",
     "login.stat_regions": "منطقه",
     "login.stat_cad": "قالب CAD",
     "login.stat_modules": "ماژول",

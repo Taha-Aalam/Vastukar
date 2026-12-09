@@ -18847,7 +18847,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "Navržené od základů pro éru agentů: konstrukční ERP pro lidské týmy a jejich AI agenty.",
     "login.stat_costs": "nákladových položek",
-    "login.stat_langs": "jazyků",
     "login.stat_regions": "regionů",
     "login.stat_cad": "CAD formátů",
     "login.stat_modules": "modulů",

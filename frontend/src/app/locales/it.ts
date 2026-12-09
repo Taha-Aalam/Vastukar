@@ -18743,7 +18743,6 @@ const resource = {
     "auth.try_demo": "Prova la demo (senza registrazione)",
     "login.hero_tagline": "Progettato da zero per l’era degli agenti: un ERP per l’edilizia per team umani e i loro agenti IA.",
     "login.stat_costs": "voci di costo",
-    "login.stat_langs": "lingue",
     "login.stat_regions": "regioni",
     "login.stat_cad": "formati CAD",
     "login.stat_modules": "moduli",

@@ -20321,7 +20321,6 @@ const resource = {
     "auth.try_demo": "ഡെമോ പരീക്ഷിക്കുക (സൈൻഅപ്പ് ഇല്ല)",
     "login.hero_tagline": "ഏജന്റിക് യുഗത്തിനായി അടിസ്ഥാനം മുതൽ രൂപകൽപ്പന ചെയ്ത: മനുഷ്യ ടീമുകൾക്കും അവരുടെ AI ഏജന്റുകൾക്കുമുള്ള ഒരു നിർമ്മാണ ERP.",
     "login.stat_costs": "വിലയുള്ള ഇനങ്ങൾ",
-    "login.stat_langs": "ഭാഷകൾ",
     "login.stat_regions": "പ്രദേശങ്ങൾ",
     "login.stat_cad": "CAD ഫോർമാറ്റുകൾ",
     "login.stat_modules": "മൊഡ്യൂളുകൾ",

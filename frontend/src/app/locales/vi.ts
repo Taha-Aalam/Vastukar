@@ -18530,7 +18530,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "Được thiết kế từ đầu cho kỷ nguyên đại lý: ERP xây dựng dành cho đội ngũ con người và các đại lý AI của họ.",
     "login.stat_costs": "hạng mục chi phí",
-    "login.stat_langs": "ngôn ngữ",
     "login.stat_regions": "khu vực",
     "login.stat_cad": "định dạng CAD",
     "login.stat_modules": "mô-đun",

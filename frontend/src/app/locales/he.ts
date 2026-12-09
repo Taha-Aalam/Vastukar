@@ -18877,7 +18877,6 @@ const resource = {
     "auth.try_demo": "נסו דמו (ללא הרשמה)",
     "login.hero_tagline": "שתוכנן מהיסוד לעידן הסוכן: ERP בנייה עבור צוותים אנושיים וסוכני ה-AI שלהם.",
     "login.stat_costs": "פריטי עלות",
-    "login.stat_langs": "שפות",
     "login.stat_regions": "אזורים",
     "login.stat_cad": "פורמטים של CAD",
     "login.stat_modules": "מודולים",

@@ -18561,7 +18561,6 @@ const resource = {
     "auth.try_demo": "Demó kipróbálása (regisztráció nélkül)",
     "login.hero_tagline": "Amelyet az alapoktól kezdve az ügynöki korszakra terveztek: egy építőipari ERP emberi csapatok és AI-ügynökeik számára.",
     "login.stat_costs": "költségtétel",
-    "login.stat_langs": "nyelv",
     "login.stat_regions": "régió",
     "login.stat_cad": "CAD-formátum",
     "login.stat_modules": "modul",

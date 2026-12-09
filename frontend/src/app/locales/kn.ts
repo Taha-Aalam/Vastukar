@@ -20321,7 +20321,6 @@ const resource = {
     "auth.try_demo": "ಡೆಮೊ ಪ್ರಯತ್ನಿಸಿ (ಸೈನ್‌ಅಪ್ ಇಲ್ಲ)",
     "login.hero_tagline": "ಏಜೆಂಟಿಕ್ ಯುಗಕ್ಕಾಗಿ ಮೂಲದಿಂದ ವಿನ್ಯಾಸಗೊಳಿಸಲಾದ: ಮಾನವ ತಂಡಗಳು ಮತ್ತು ಅವರ AI ಏಜೆಂಟ್‍ಗಳಿಗಾಗಿ ಒಂದು ನಿರ್ಮಾಣ ERP.",
     "login.stat_costs": "ವೆಚ್ಚದ ವಸ್ತುಗಳು",
-    "login.stat_langs": "ಭಾಷೆಗಳು",
     "login.stat_regions": "ಪ್ರದೇಶಗಳು",
     "login.stat_cad": "CAD ಸ್ವರೂಪಗಳು",
     "login.stat_modules": "ಮಾಡ್ಯೂಲ್‌ಗಳು",

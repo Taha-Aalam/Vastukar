@@ -19081,7 +19081,6 @@ const resource = {
     "auth.try_demo": "试用演示（无需注册）",
     "login.hero_tagline": "为代理时代从头开始设计的：面向人类团队及其人工智能代理的建筑 ERP。",
     "login.stat_costs": "成本项",
-    "login.stat_langs": "种语言",
     "login.stat_regions": "个地区",
     "login.stat_cad": "种CAD格式",
     "login.stat_modules": "个模块",

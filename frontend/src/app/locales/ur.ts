@@ -18768,7 +18768,6 @@ const resource = {
     "auth.try_demo": "Demo آزمائیں (سائن اپ کے بغیر)",
     "login.hero_tagline": "ایجنٹک دور کے لیے شروع سے ڈیزائن کیا گیا: انسانی ٹیموں اور ان کے AI ایجنٹوں کے لیے ایک تعمیراتی ERP۔",
     "login.stat_costs": "لاگت آئٹمز",
-    "login.stat_langs": "زبانیں",
     "login.stat_regions": "خطے",
     "login.stat_cad": "CAD فارمیٹس",
     "login.stat_modules": "ماڈیولز",

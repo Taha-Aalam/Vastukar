@@ -18404,7 +18404,6 @@ const resource = {
     "auth.try_demo": "Subukan ang demo (walang signup)",
     "login.hero_tagline": "Na idinisenyo mula sa simula para sa agentic na panahon: isang construction ERP para sa mga pangkat ng tao at kanilang mga ahente ng AI.",
     "login.stat_costs": "cost item",
-    "login.stat_langs": "wika",
     "login.stat_regions": "rehiyon",
     "login.stat_cad": "CAD format",
     "login.stat_modules": "module",

@@ -19387,7 +19387,6 @@ const resource = {
     "auth.try_demo": "Demo testen (ohne Anmeldung)",
     "login.hero_tagline": "Das von Grund auf für das Agentenzeitalter entwickelt wurde: ein Bau-ERP für menschliche Teams und ihre KI-Agenten.",
     "login.stat_costs": "Kostenpositionen",
-    "login.stat_langs": "Sprachen",
     "login.stat_regions": "Regionen",
     "login.stat_cad": "CAD-Formate",
     "login.stat_modules": "Module",

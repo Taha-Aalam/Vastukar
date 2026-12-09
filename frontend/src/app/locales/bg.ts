@@ -18931,7 +18931,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "Проектиран от нулата за агентската ера: строителен ERP за човешки екипи и техните AI агенти.",
     "login.stat_costs": "ценови позиции",
-    "login.stat_langs": "езика",
     "login.stat_regions": "региона",
     "login.stat_cad": "CAD формата",
     "login.stat_modules": "модула",

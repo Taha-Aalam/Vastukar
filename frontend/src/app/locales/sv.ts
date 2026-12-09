@@ -20772,7 +20772,6 @@ const resource = {
     "auth.try_demo": "Prova demo (ingen registrering)",
     "login.hero_tagline": "Som designats från grunden för agentens era: ett konstruktions-ERP för mänskliga team och deras AI-agenter.",
     "login.stat_costs": "kostnadsposter",
-    "login.stat_langs": "språk",
     "login.stat_regions": "regioner",
     "login.stat_cad": "CAD-format",
     "login.stat_modules": "moduler",

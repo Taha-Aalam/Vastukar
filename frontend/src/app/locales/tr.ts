@@ -19398,7 +19398,6 @@ const resource = {
     // --- LoginPage i18n backfill ---
     "login.hero_tagline": "Temsilcilik çağı için sıfırdan tasarlanan: insan ekipleri ve onların yapay zeka temsilcileri için bir inşaat ERP’si.",
     "login.stat_costs": "maliyet kalemi",
-    "login.stat_langs": "dil",
     "login.stat_regions": "bölge",
     "login.stat_cad": "CAD formatı",
     "login.stat_modules": "modül",
