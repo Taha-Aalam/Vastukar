@@ -64681,6 +64681,8 @@ const resource = {
     "offers.contract_needs_permission": "Teklifi kabul edebilirsiniz, ancak sözleşme oluşturmak için sözleşme izni gerekir.",
     "offers.widget.title": "Teklifler",
     "offers.export_internal_pdf": "Dahili keşif (PDF)",
+    "header.background_jobs": "Arka Plan İşleri",
+    "theme.language": "Dil",
   }
 } as { translation: Record<string, string> };
 

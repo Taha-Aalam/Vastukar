@@ -63478,6 +63478,8 @@ const resource = {
     "offers.contract_needs_permission": "Саналыг зөвшөөрч болно, гэхдээ гэрээ үүсгэхэд гэрээний эрх шаардлагатай.",
     "offers.widget.title": "Саналууд",
     "offers.export_internal_pdf": "Дотоод тооцоо (PDF)",
+    "header.background_jobs": "Дэвсгэр ажлууд",
+    "theme.language": "Хэл",
   }
 } as { translation: Record<string, string> };
 

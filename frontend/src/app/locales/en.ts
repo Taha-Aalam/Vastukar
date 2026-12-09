@@ -58056,6 +58056,8 @@ const resource = {
     "offers.contract_needs_permission": "You can accept the offer, but creating the contract needs the contracts permission.",
     "offers.widget.title": "Offers",
     "offers.export_internal_pdf": "Internal estimate (PDF)",
+    "header.background_jobs": "Background Jobs",
+    "theme.language": "Language",
   }
 } as { translation: Record<string, string> };
 
