@@ -314787,10 +314787,10 @@
     },
     {
       "name": "auth",
-      "ts_files": 22,
+      "ts_files": 23,
       "css_files": 0,
-      "test_files": 7,
-      "total_files": 22
+      "test_files": 8,
+      "total_files": 23
     },
     {
       "name": "authority-submission",
@@ -318227,7 +318227,7 @@
     "total_schemas": 4718,
     "total_python_files": 3342,
     "frontend_features": 237,
-    "frontend_ts_files": 4145,
+    "frontend_ts_files": 4146,
     "frontend_backend_mapped": 213
   },
   "frontend_backend_mapping": {
