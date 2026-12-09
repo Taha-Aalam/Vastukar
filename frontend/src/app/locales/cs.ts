@@ -65137,6 +65137,8 @@ const resource = {
     "offers.to_fix_many": "K opravě: {{count}}",
     "offers.valid_days_few": "{{count}} dny",
     "offers.valid_days_many": "{{count}} dne",
+    "header.background_jobs": "Procesy na pozadí",
+    "theme.language": "Jazyk",
   }
 } as { translation: Record<string, string> };
 

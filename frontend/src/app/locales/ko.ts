@@ -64152,6 +64152,8 @@ const resource = {
     "offers.contract_needs_permission": "견적서를 수락할 수 있지만, 계약을 만들려면 계약 권한이 필요합니다.",
     "offers.widget.title": "견적서",
     "offers.export_internal_pdf": "내부 적산 (PDF)",
+    "header.background_jobs": "백그라운드 작업",
+    "theme.language": "언어",
   }
 } as { translation: Record<string, string> };
 

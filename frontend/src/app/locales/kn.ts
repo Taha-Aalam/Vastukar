@@ -66645,6 +66645,8 @@ const resource = {
     "workforce.more_findings_other": "ಮತ್ತು {{count}} ಹೆಚ್ಚು",
     "workforce.row_sub_one": "{{count}} ಲಭ್ಯವಿದೆ · ಗರಿಷ್ಠ ಸಣ್ಣ {{short}}",
     "workforce.row_sub_other": "{{count}} ಲಭ್ಯವಿದೆ · ಗರಿಷ್ಠ ಸಣ್ಣ {{short}}",
+    "header.background_jobs": "ಹಿನ್ನೆಲೆ ಉದ್ಯೋಗಗಳು",
+    "theme.language": "ಭಾಷೆ",
   }
 } as { translation: Record<string, string> };
 

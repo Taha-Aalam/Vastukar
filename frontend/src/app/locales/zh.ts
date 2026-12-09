@@ -66005,6 +66005,8 @@ const resource = {
     "offers.contract_needs_permission": "您可以接受报价单，但创建合同需要合同权限。",
     "offers.widget.title": "报价单",
     "offers.export_internal_pdf": "内部估算（PDF）",
+    "header.background_jobs": "后台任务",
+    "theme.language": "语言",
   }
 } as { translation: Record<string, string> };
 
