@@ -196,7 +196,7 @@ no display string among them is rendered by the app.
 The brief's plain-language "first-ranked" wording does not exist in this
 tree; the shipped variants used the `#1` glyph. Replaced all of them with exactly:
 
-> The first construction ERP designed from the ground up for the agentic era: a construction ERP for human teams and their AI agents.
+> Designed from the ground up for the agentic era: a construction ERP for human teams and their AI agents.
 
 Changed `about.tagline`, `dashboard.open_source_badge`, the new
 `login.hero_tagline` (replacing three `login.hero_h_*` keys), the inline
@@ -289,7 +289,7 @@ United States (10)" matched to the browser region.
 
 Supersedes the Item 6 line. Replaced it verbatim with:
 
-> The first construction ERP designed from the ground up for the agentic era: a construction ERP for human teams and their AI agents.
+> Designed from the ground up for the agentic era: a construction ERP for human teams and their AI agents.
 
 Applied in exactly the Item 6 surfaces: `about.tagline`,
 `dashboard.open_source_badge` and `login.hero_tagline` in all 50 base bundles
