@@ -25,7 +25,7 @@ families. Within each family the script preserves the workflow's own step
 order; the family order above is the order used here and in the script.
 
 The script uses `.venv/bin/python` and `.venv/bin/ruff` when present, otherwise
-`python3` and `ruff` from PATH. CI pins ruff 0.16.6 in `backend/pyproject.toml`
+`python3` and `ruff` from PATH. CI pins ruff 0.17.4 in `backend/pyproject.toml`
 and Python 3.12; a different local formatter version can reformat code into a shape CI rejects, so use the venv. It downloads the pinned gitleaks binary and checks
 its SHA-256 exactly as `secret-scan.yml:47`–`:54` does, into `.gitleaks-local/`.
 

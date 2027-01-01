@@ -29,7 +29,7 @@ from app.modules.module_builder.spec import EntitySpec, FieldSpec, ModuleSpec, R
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 
 # Lint a generated tree with the same ruff the repo pins, found wherever it
-# happens to live. The interpreter running these tests has it: ruff==0.16.6 is
+# happens to live. The interpreter running these tests has it: ruff==0.17.4 is
 # a dev dependency, and pytest arrives from the same extra, so anything able to
 # collect this file can import it. Developers who follow the repo convention
 # reach for uvx instead, hence the second attempt.
@@ -82,7 +82,7 @@ def ruff_check(target: Path) -> subprocess.CompletedProcess[str]:
         return installed
     try:
         return subprocess.run(
-            ["uvx", "ruff@0.16.6", *_RUFF_ARGS, str(target)],
+            ["uvx", "ruff@0.17.4", *_RUFF_ARGS, str(target)],
             capture_output=True,
             text=True,
             timeout=300,
